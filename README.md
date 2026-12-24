@@ -21,6 +21,22 @@ A live party quiz for a group in one room. One Windows computer runs it and show
 
 Each game takes a fresh mix from a pool of over 300 questions, songs and drawings, starting with the ones that computer has shown least recently.
 
+## Xbox controller
+
+Connect one to the computer running the quiz and press any button. Keep the quiz window in front.
+
+| Button | What it does |
+| --- | --- |
+| D-pad or left stick | Move around the buttons |
+| A | Select |
+| Menu | Next step |
+| Y | Show the answer now |
+| X | Replay the song |
+| View | Sound effects on or off |
+| B | Clear the selection |
+
+Arrow keys and Enter work too.
+
 ## Files
 
 | File | What it does |

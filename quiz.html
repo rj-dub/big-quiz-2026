@@ -95,11 +95,13 @@ a.btn{border-radius:99px}.box{border-radius:28px;box-shadow:0 8px 0 #0d1470}
 .plan li,ol.sc li{border-radius:18px}#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 body.deving #app{padding-right:190px}
 #dev{position:fixed;right:0;top:0;bottom:0;margin:auto;height:max-content;max-height:100%;overflow:auto;width:172px;background:#0d1470;border-radius:16px 0 0 16px;padding:12px;z-index:6;display:grid;gap:6px;font-size:14px}#dev[hidden]{display:none}#dev button{background:#3d52ff;color:#fff;font-weight:700;min-height:36px;padding:4px 10px;text-align:left;border-radius:10px}#dev button:disabled{opacity:.4}#dev .on{background:#ffe600;color:#12124a}
+body.pad :focus{outline:6px solid #fff;outline-offset:4px;box-shadow:0 0 0 12px #ff5fb0}
+#padbar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);background:#0d1470;border-radius:99px;padding:8px 20px;font-weight:700;z-index:4;white-space:nowrap}#padbar[hidden]{display:none}#padbar b{display:inline-grid;place-content:center;width:28px;height:28px;border-radius:50%;background:#5fc53a;color:#12124a;margin:0 4px 0 10px}#padbar b.m{background:#fff}
 #mute{position:fixed;left:12px;bottom:12px;background:#1722a8;color:#fff;font-weight:700;font-size:14px;padding:6px 16px;border-radius:99px;min-height:44px;z-index:4}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <main class="wrap" id="app"><h1 style="text-align:center">The Big Quiz of 2026</h1></main>
-<canvas id="fx" aria-hidden="true"></canvas><button id="mute" hidden></button><div id="dev" hidden></div>
+<canvas id="fx" aria-hidden="true"></canvas><button id="mute" hidden></button><div id="dev" hidden></div><div id="padbar" hidden></div>
 <script>
 //---------------------------------------------------------------------
 //
@@ -2890,6 +2892,38 @@ function render(){
  hookPad();paintFace();if($('cv')&&H)paint($('cv'),H.dr);bar()}
 function bar(){const b=$('bar');if(!b||!D)return;const len=dur(D)*1000,left=mode==='join'?askAt+len-now():H.dl-now();b.style.transform=`scaleX(${Math.max(0,Math.min(1,left/len))})`;const s=Math.max(0,Math.ceil(left/1000)),w=b.parentNode;w.dataset.s=s;w.classList.toggle('hurry',s<=5);if(s<=5&&s>0&&s!==lastTick&&!noisy())beep([[s===1?1175:880,0,.08,'square',.05]]);lastTick=s}
 setInterval(bar,100);
+
+/* ---------- Xbox controller (or arrow keys) on the main screen ---------- */
+let padOn=false,padKey='',held={},padSay='';
+const usable=()=>mode===''||mode==='host';
+const spots=()=>[...document.querySelectorAll('button:not(:disabled),select')].filter(e=>e.getClientRects().length&&!e.closest('[hidden]'));
+const keyOf=e=>e.id||e.className.split(' ')[0]+JSON.stringify(e.dataset);
+const mainOne=()=>D&&D.ph==='ask'&&mode==='host'?null:document.querySelector('#app [data-act=next]:not(:disabled),#app [data-act=roll],#app [data-act=again],#app [data-act=resume],#app [data-act=host]');
+function pick(e){if(!e)return;padKey=keyOf(e);e.focus({preventScroll:true});e.scrollIntoView({block:'nearest'})}
+function steer(dx,dy){const l=spots(),c=document.activeElement;if(!l.includes(c))return pick(mainOne()||l.find(e=>app.contains(e))||l[0]);
+ const a=c.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;let best,bs=1e9;
+ for(const e of l){if(e===c)continue;const b=e.getBoundingClientRect(),x=b.left+b.width/2-ax,y=b.top+b.height/2-ay,f=x*dx+y*dy,gap=dx?Math.max(0,Math.abs(y)-(a.height+b.height)/2):Math.max(0,Math.abs(x)-(a.width+b.width)/2),off=Math.abs(dx?y:x);if(f<6)continue;const s=f+gap*3+off*.3;if(s<bs){bs=s;best=e}}
+ pick(best)}
+function press(){const c=document.activeElement;if(!spots().includes(c))return pick(mainOne()||spots().find(e=>app.contains(e)&&e.dataset.act!=='close'));
+ if(c.tagName==='SELECT'){c.selectedIndex=(c.selectedIndex+1)%c.options.length;c.dispatchEvent(new Event('change',{bubbles:true}));return}c.click()}
+const tap=s=>{const e=document.querySelector(s);if(e&&e.getClientRects().length&&!e.disabled)e.click()};
+function padBar(){const b=$('padbar'),mute=padOn&&mode==='host'&&ac&&ac.state!=='running',h=!padOn||!usable()?'':mute?'Click the mouse once to switch the sound on':D&&mode==='host'&&D.ph==='ask'?'<b>Y</b> Show the answer':'<b>A</b> Select <b class="m">☰</b> '+(mode?'Next':'Host a game');b.hidden=!h;if(h!==padSay)b.innerHTML=padSay=h}
+function padTick(){const g=[...(navigator.getGamepads?navigator.getGamepads():[])].find(g=>g&&g.connected);
+ if(!g){if(padOn){padOn=false;document.body.classList.remove('pad');padBar()}return}
+ const dn=i=>!!(g.buttons[i]&&g.buttons[i].pressed),x=g.axes[0]||0,y=g.axes[1]||0,st={a:dn(0),b:dn(1),x:dn(2),y:dn(3),view:dn(8),menu:dn(9),up:dn(12)||y<-.6,down:dn(13)||y>.6,left:dn(14)||x<-.6,right:dn(15)||x>.6},t=now();
+ if(!padOn&&!Object.values(st).some(Boolean))return;
+ if(!padOn){padOn=true;document.body.classList.add('pad')}
+ if(!usable()||document.hidden)return padBar();
+ // keep the highlight when the screen redraws; never land on "show the answer" by itself
+ if(!spots().includes(document.activeElement)&&document.activeElement.tagName!=='INPUT')pick(spots().find(e=>keyOf(e)===padKey)||mainOne());
+ for(const k in st){if(!st[k]){delete held[k];continue}const dir='up down left right'.includes(k)&&k!=='a';if(held[k]!=null&&!(dir&&t>=held[k]))continue;held[k]=held[k]==null?t+380:t+140;
+  if(k==='a')press();if(k==='b'&&document.activeElement)document.activeElement.blur();if(k==='x')tap('#app [data-act=replay],#app [data-act=tune]');if(k==='y')tap('#app [data-act=close]');if(k==='view')tap('#mute');
+  if(k==='menu'){const m=mainOne();if(m)m.click()}
+  if(k==='up')steer(0,-1);if(k==='down')steer(0,1);if(k==='left')steer(-1,0);if(k==='right')steer(1,0)}
+ padBar()}
+setInterval(padTick,33);
+document.addEventListener('keydown',e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!d||!usable()||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;e.preventDefault();steer(...d)});
+document.addEventListener('pointerdown',()=>{if(mode==='host')arm()});
 
 /* ---------- remembering, input ---------- */
 const dump=()=>({ver:6,mode,me,joined,H,at:now()});
