@@ -1,0 +1,9 @@
+Put photos for the "Who's that face?" round in this folder.
+
+- Name each photo after the person, like: Wayne Rooney.jpg
+- You need at least 4 people. The full game uses up to 10, picked at random, so add more to keep people guessing.
+- Use JPG, PNG or WEBP. If you get a .jfif, rename the ending to .jpg. iPhone HEIC photos will not work.
+- Close-up faces work best.
+- Works with family photos too. Baby pictures are a good laugh.
+
+The photos stay on this computer. They show on the main screen but are never sent to phones or the internet.

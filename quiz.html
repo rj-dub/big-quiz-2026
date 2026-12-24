@@ -1,0 +1,2958 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>The Big Quiz of 2026</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&family=Titan+One&display=swap">
+<style>
+:root{color-scheme:dark;--red:#2436e8;--deep:#1722a8;--pine:#1722a8;--snow:#fff;--ink:#12124a;--sun:#ffe600;--pink:#ff5fb0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--snow);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.big{font-family:"Titan One",Nunito,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,7vw,60px)}h2{font-size:clamp(25px,4.6vw,42px)}
+h1:focus,h2:focus{outline:none}
+p{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;min-height:48px;border-radius:12px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1040px;margin:auto;padding:0 max(16px,3vw) 40px}
+.btn{background:var(--sun);color:var(--ink);font-weight:800;padding:12px 26px}.btn:disabled{opacity:.5;cursor:default}
+a.btn{border-radius:12px;text-decoration:none;display:inline-block}.btn.quiet{background:var(--deep);color:var(--snow);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.mid{justify-content:center;text-align:center}
+.box{background:var(--deep);border-radius:20px;padding:clamp(18px,3vw,28px)}
+input[type=text],select{background:#fff;color:var(--ink);border:0;border-radius:12px;min-height:48px;padding:8px 14px;font-size:17px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="rays" aria-hidden="true"></div><div id="bulbs" aria-hidden="true"></div>
+<style>
+.kick{background:none;color:#ccd3ff;font-size:14px;text-decoration:underline;padding:0 10px}
+#tree{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;min-height:150px;margin-top:-12px}
+.b{width:clamp(92px,15vw,146px);display:flex;flex-direction:column;align-items:center}
+.b i{width:2px;height:var(--d);background:var(--pink)}.b b{width:24px;height:12px;background:#fff;border-radius:4px 4px 0 0}
+.b span{width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;color:var(--ink);font:400 clamp(18px,2.6vw,27px)/1 "Titan One",Nunito,sans-serif;padding:8px;overflow-wrap:anywhere;
+background:radial-gradient(circle at 27% 17%,#ffffff99 0 5%,#fff0 6%),radial-gradient(circle at 38% 32%,var(--c) 45%,var(--s))}
+.b.empty span{background:none;border:2px dashed #ffffff70;color:#fff}
+.lead{max-width:56ch;margin:12px auto 22px;text-align:center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+.two .btn{width:100%;margin-top:14px}
+.qr{background:#fff;border-radius:14px;padding:12px;width:min(210px,100%)}.qr svg{display:block;width:100%;height:auto}
+.names{gap:8px;margin:14px 0}.names button{background:#fff;color:var(--ink);font-weight:800;padding:8px 18px}
+#msg{background:#fff;color:var(--ink);border-radius:12px;padding:12px 16px;margin-top:16px;font-weight:600}
+ul.mine{padding-left:20px;margin:10px 0 0}
+.top{justify-content:space-between;padding:6px 0 12px;font-weight:600}
+.track{display:flex;gap:6px;justify-content:center;padding-top:8px}.track i{font-style:normal;font-weight:800;width:34px;height:34px;border-radius:50%;display:grid;place-content:center;background:var(--deep);color:#ccd3ff}.track .done{background:var(--pine);color:#fff}.track .cur{background:var(--sun);color:var(--ink)}
+.plan{list-style:none;padding:0;margin:14px auto 24px;max-width:760px;display:grid;gap:10px}.plan li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--deep);border-radius:16px;padding:12px 18px}.plan b{font:400 30px/1 "Titan One",Nunito,sans-serif;color:var(--sun)}.plan strong{font-size:20px}.plan em{font-style:normal;font-weight:600}
+@media(max-width:520px){.plan li{grid-template-columns:30px minmax(0,1fr)}.plan em{grid-column:2}}
+.cv{display:block;width:100%;aspect-ratio:4/3;background:#fff;border-radius:16px}#pad{touch-action:none;cursor:crosshair}
+.easel{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:22px;margin-top:16px;align-items:start}@media(max-width:700px){.easel{grid-template-columns:minmax(0,1fr)}}
+.px{display:block;margin:auto;max-width:100%;max-height:66vh;border-radius:16px;background:#1722a8}.side .opts{grid-template-columns:minmax(0,1fr);margin-top:14px}.side .o{min-height:58px}
+.blanks{font-size:24px;font-weight:800;margin:12px 0}.blanks span{display:inline-block;margin-right:18px;white-space:nowrap}.feed{list-style:none;padding:0;margin:12px 0}.feed li{padding:4px 0}
+.picks{display:grid;gap:10px;max-width:420px;margin:18px auto 0}.inks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.inks [data-col]{width:46px;height:46px;border-radius:50%;border:3px solid #ffffff55;font-size:13px;font-weight:800;color:#12124a;padding:0}.inks .on{border-color:#ffe600;outline:3px solid #ffe600}
+.time{height:14px;border-radius:9px;background:var(--deep);overflow:hidden}.time i{display:block;height:100%;width:100%;background:var(--sun);transform-origin:0 0}
+.ask{background:#fff;color:var(--ink);border-radius:22px;padding:clamp(20px,4vw,40px);margin:16px 0;text-align:center}
+.flag{width:min(270px,80%);aspect-ratio:3/2;display:grid;border:1px solid #12124a55;margin:20px auto 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.opts:not(.ppl){grid-template-columns:minmax(0,1fr)}}
+.o{color:var(--ink);background:var(--c);font-weight:800;font-size:clamp(17px,2.4vw,23px);line-height:1.2;padding:14px 18px;min-height:72px;border-radius:18px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px}
+button.o:not(:disabled):active{transform:scale(.98)}.o:disabled{cursor:default}
+.o.dim{background:#1722a8;color:#b9c4ff}.o.dim .face{opacity:.55}.o.pick{outline:5px solid #fff}.o.right{background:#0b8a52;color:#fff;opacity:1}
+.after{margin-top:18px}.res{font:400 clamp(26px,5vw,40px)/1.1 "Titan One",Nunito,sans-serif}
+ol.sc{list-style:none;padding:0;margin:18px auto;max-width:640px;display:grid;gap:8px}
+ol.sc li{align-items:center;display:flex;justify-content:space-between;gap:12px;background:var(--pine);border-radius:12px;padding:10px 16px;font-weight:600}
+ol.sc li.ok,.res.ok{background:#0b8a52;color:#fff}ol.sc li.bad,.res.bad{background:#ff5567;color:#2a0010}.res.ok,.res.bad{display:table;margin:0 auto 10px;padding:12px 26px;border-radius:16px}
+ol.wide{grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));max-width:none}
+ol.sc li.me{background:#fff;color:var(--ink)}ol.sc small{font-size:15px;font-weight:400}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:26px 0}
+.pod div{flex:1;max-width:210px;background:var(--pine);border-radius:16px 16px 0 0;padding:16px 8px;font-weight:600;text-align:center}
+.pod .w{background:var(--sun);color:var(--ink)}.pod strong{display:block;font:400 clamp(20px,4vw,34px)/1.1 "Titan One",Nunito,sans-serif;overflow-wrap:anywhere}
+.tit{list-style:none;padding:0;margin:14px auto;max-width:640px}.tit li{padding:9px 0;border-bottom:1px solid #ffffff40}
+
+#rays{position:fixed;z-index:-1;left:50%;top:38%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(#2436e8 0 10deg,#2f45f7 10deg 20deg);animation:turn 90s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+#bulbs{height:30px;background:radial-gradient(circle,#fff 0 3px,#ffe600 4px 7px,#ffe60000 8px) 0 0/40px 30px;animation:wink 1s steps(1) infinite}
+@keyframes wink{50%{background-position:20px 0}}
+body{overflow-x:hidden}h1{text-shadow:0 4px 0 #ff5fb0,0 8px 0 #1722a8;padding-bottom:8px}
+.btn{border-radius:99px;box-shadow:0 5px 0 #c99a00;transition:transform .1s,box-shadow .1s}.btn.quiet{box-shadow:0 5px 0 #0d1470}.btn:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 #0d1470}
+a.btn{border-radius:99px}.box{border-radius:28px;box-shadow:0 8px 0 #0d1470}
+.ask{border-radius:30px;box-shadow:0 9px 0 #ff5fb0}
+.o{border-radius:22px;box-shadow:0 6px 0 #0d1470}.o.pick{outline-offset:2px}.o.right{animation:win .7s}.o .face{width:44px;height:44px;margin-right:10px;flex:none}.o span:first-of-type{flex:1}
+@keyframes win{0%,100%{transform:none}25%{transform:scale(1.05) rotate(-1.5deg)}60%{transform:scale(1.05) rotate(1.5deg)}}
+.time{height:26px;position:relative;border:4px solid #1722a8}.time::after{content:attr(data-s);position:absolute;right:12px;top:0;font:400 17px/18px "Titan One",sans-serif;color:#fff;background:#1722a8;border-radius:9px;padding:0 8px;right:0}
+.time.hurry i{background:#ff5fb0}.time.hurry{animation:beat .5s infinite}@keyframes beat{50%{transform:scale(1.012,1.18)}}
+.track i{width:38px;height:38px}.track .cur{transform:scale(1.2);box-shadow:0 0 0 4px #ff5fb0}.track .done{background:#ff5fb0;color:#12124a}
+#tree{min-height:0;margin:10px 0 0;gap:6px 18px}.b{width:clamp(84px,13vw,128px);animation:bop 1.1s ease-in-out infinite alternate;animation-delay:var(--w)}@keyframes bop{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-10px) rotate(3deg)}}
+.b span{background:none;aspect-ratio:auto;border-radius:0;color:#fff;padding:4px 0;font-size:clamp(17px,2.3vw,24px)}.b.empty span{border:0;color:#ccd3ff}
+.face{display:block;width:100%;height:auto}.nm{display:flex;align-items:center;gap:10px}.nm .face{width:34px;height:34px;flex:none}
+#ball{display:block;width:clamp(120px,19vw,190px);margin:-30px auto 0}#ball .t{animation:glint 2.4s infinite}@keyframes glint{50%{opacity:.45}}
+.star{width:150px;height:150px;margin:14px auto 6px;display:grid;place-content:center;background:#ffe600;color:#12124a;font:400 74px/1 "Titan One",sans-serif;clip-path:polygon(50% 0,59% 18%,75% 7%,77% 26%,95% 25%,86% 42%,100% 52%,84% 61%,91% 79%,72% 77%,68% 96%,52% 84%,37% 98%,31% 79%,12% 83%,17% 64%,0 55%,14% 43%,4% 26%,23% 26%,25% 7%,41% 18%)}
+.in .star{animation:spin .8s cubic-bezier(.2,1.6,.4,1)}@keyframes spin{from{transform:rotate(-200deg) scale(0)}}
+.in h1,.in .ask,.in .easel,.in .plan li,.in .o,.in .box,.in .pod>div,.in ol.sc li{animation:pop .45s cubic-bezier(.2,1.5,.4,1) backwards}@keyframes pop{from{transform:scale(.7) translateY(30px);opacity:0}}
+.in .o:nth-child(2),.in li:nth-child(2){animation-delay:.07s}.in .o:nth-child(3),.in li:nth-child(3){animation-delay:.14s}.in .o:nth-child(4),.in li:nth-child(4){animation-delay:.21s}.in li:nth-child(n+5){animation-delay:.28s}
+.pod>div{border-radius:26px 26px 0 0}.pod .face{width:min(96px,80%);margin:-6px auto 6px}.pod .w .face{animation:bop .5s ease-in-out infinite alternate}
+.plan li,ol.sc li{border-radius:18px}#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+body.deving #app{padding-right:190px}
+#dev{position:fixed;right:0;top:0;bottom:0;margin:auto;height:max-content;max-height:100%;overflow:auto;width:172px;background:#0d1470;border-radius:16px 0 0 16px;padding:12px;z-index:6;display:grid;gap:6px;font-size:14px}#dev[hidden]{display:none}#dev button{background:#3d52ff;color:#fff;font-weight:700;min-height:36px;padding:4px 10px;text-align:left;border-radius:10px}#dev button:disabled{opacity:.4}#dev .on{background:#ffe600;color:#12124a}
+#mute{position:fixed;left:12px;bottom:12px;background:#1722a8;color:#fff;font-weight:700;font-size:14px;padding:6px 16px;border-radius:99px;min-height:44px;z-index:4}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<main class="wrap" id="app"><h1 style="text-align:center">The Big Quiz of 2026</h1></main>
+<canvas id="fx" aria-hidden="true"></canvas><button id="mute" hidden></button><div id="dev" hidden></div>
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<div id="lost" role="status" hidden style="position:fixed;inset:auto 0 0;background:#ffe600;color:#12124a;padding:12px 16px;text-align:center;font-weight:800">Reconnecting to the main screen…</div>
+<script>
+// Stands in for a game server: swaps every device's state with the laptop a few times a second.
+{
+const id=Math.random().toString(36).slice(2,12).padEnd(8,'0'),ls=[],cs=[];let mine={},snap=[{peer:id,sameTab:true,presence:mine}],last='',ok=false,wake,misses=0;
+const all='@@URLS@@'.split(',');
+self.QUIZ_CLIPS=true;self.QUIZ_FACES=true;self.QUIZ_HOST=/^(127\.|localhost)/.test(location.hostname);self.QUIZ_URL=all[0]||location.origin;
+self.QUIZ_ALT=all.length>1?'<br><small>Won’t open? Try '+all.slice(1).join(' or ')+'</small>':'';
+const q=qrcode(0,'M');q.addData(self.QUIZ_URL);q.make();self.QUIZ_QR=q.createSvgTag({cellSize:4,margin:8,scalable:true});
+const setOk=v=>{misses=v?0:misses+1;document.getElementById('lost').hidden=v||misses<3;if(v!==ok&&(v||misses>2)){ok=v;cs.forEach(f=>f(ok))}};
+const tick=async()=>{for(;;){let dirty=mine;const a=new AbortController(),k=setTimeout(()=>a.abort(),4000);
+ try{const r=await fetch('/s?id='+id,{method:'POST',body:encodeURIComponent(JSON.stringify(mine)),signal:a.signal});if(!r.ok)throw 0;const s=await r.text();
+  setOk(true);if(s!==last){last=s;const o=JSON.parse(s);snap=Object.keys(o).map(p=>{let x={};if(p===id)x=mine;else try{x=JSON.parse(decodeURIComponent(o[p]))}catch(e){}return{peer:p,sameTab:p===id,presence:x}});ls.forEach(f=>f({peers:snap}))}}
+ catch(e){setOk(false)}
+ clearTimeout(k);if(dirty===mine)await new Promise(r=>{wake=r;setTimeout(r,350)})}};
+const room={peers:()=>snap,connected:()=>ok,onPeers:f=>{ls.push(f)},onConnection:f=>{cs.push(f);setTimeout(()=>f(ok))},
+ presence:async p=>{mine={...mine};for(const k in p)p[k]===null?delete mine[k]:mine[k]=p[k];if(wake)wake()}};
+self.claude={use:async n=>n==='room'?room:null};
+addEventListener('pagehide',()=>{try{navigator.sendBeacon('/s?id='+id,'%7B%7D')}catch(e){}});
+document.addEventListener('visibilitychange',()=>{if(wake)wake()});tick();
+}
+</script>
+<script>
+{
+const NAMES=['Ryan','Jada','Logan','Casey','Shaun','Nikki'],LINK=self.QUIZ_URL;
+const QR=self.QUIZ_QR;
+// Trivia: q = question, a = answers with the CORRECT ONE FIRST (shuffled on screen, the same on every phone)
+const Q=[];const T=(q,a,x)=>Q.push({q,a,...x})-1,L=t=>Q.push({t})-1,S=(song,by,x)=>T('Name that song',[song+', '+by,...x],{song,by});
+// ---------- the question pool. First answer is the correct one; they get shuffled on screen ----------
+// Each game takes a fresh mix from these lists, starting with whatever this computer has shown least recently.
+const A=l=>l.map(([q,a,x])=>T(q,a,x)),flagQ=(l,c,a)=>['Whose flag is this?',a,{flag:c,l}];
+const BANK={
+// 2026: sport, showbiz, everything else
+sp:A([
+ ['Who did Spain beat in the World Cup final?',['Argentina','France','England','Brazil']],
+ ['Who won the Golden Boot at the World Cup, with 10 goals?',['Kylian Mbappé','Lionel Messi','Erling Haaland','Harry Kane']],
+ ['Who won the men’s Ballon d’Or in October?',['Harry Kane','Kylian Mbappé','Lamine Yamal','Rodri']],
+ ['Who beat Arsenal on penalties in the Champions League final?',['Paris Saint-Germain','Real Madrid','Bayern Munich','Inter Milan']],
+ ['Rory McIlroy won which golf major for the second year running?',['The Masters','The Open','The US Open','The PGA Championship']],
+ ['Josh Kerr broke the world record for which distance in London in July?',['The mile','800 metres','5,000 metres','The half marathon']],
+ ['What did Sabastian Sawe do at the London Marathon that nobody had officially done before?',['Finish in under two hours','Win it barefoot','Win it five years running','Lead from start to finish']],
+ ['Which country topped the Winter Olympics medal table?',['Norway','Italy','Canada','Germany']],
+ ['How many gold medals did Team GB win at the Winter Olympics?',['3','1','5','8'],{f:'It was a record for a Winter Games.'}],
+ ['Which city hosted the Commonwealth Games this summer?',['Glasgow','Birmingham','Edinburgh','Cardiff']],
+ ['Who won the World Darts Championship in January?',['Luke Littler','Luke Humphries','Gian van Veen','Michael van Gerwen'],{f:'Littler beat Gian van Veen 7–1 in the final.'}],
+ ['Anthony Joshua and Tyson Fury finally fought this year. What happened?',['Joshua won','Fury won','It was a draw','It was called off at the weigh-in']],
+ ['France beat England in Paris to win the Six Nations. What was the score?',['48–46','21–20','12–9','60–3']],
+ ['Who won the men’s singles at Wimbledon?',['Jannik Sinner','Carlos Alcaraz','Novak Djokovic','Jack Draper']]]),
+sb:A([
+ ['Tabby Stoecker won Strictly in the same year as an Olympic gold. In which sport?',['Skeleton','Curling','Snowboarding','Figure skating']],
+ ['Which comedian is one of the new Strictly hosts?',['Josh Widdicombe','Joe Lycett','James Acaster','Rob Beckett']],
+ ['Which comedian was one of the winners of The Celebrity Traitors?',['Romesh Ranganathan','Sarah Millican','Jack Whitehall','Katherine Ryan']],
+ ['Which judge announced in January that they were leaving Bake Off?',['Prue Leith','Paul Hollywood','Mary Berry','Noel Fielding']],
+ ['Which film won the Oscar for Best Picture?',['One Battle After Another','Sinners','Hamnet','Marty Supreme']],
+ ['Who won the Best Actor Oscar?',['Michael B. Jordan','Timothée Chalamet','Ethan Hawke','Leonardo DiCaprio']],
+ ['Jessie Buckley won the Best Actress Oscar for which film?',['Hamnet','Wuthering Heights','Bugonia','Sentimental Value']],
+ ['Which city hosted Eurovision this year?',['Vienna','Sofia','Basel','Stockholm']],
+ ['The BRIT Awards left London for the first time. Which city hosted them?',['Manchester','Liverpool','Leeds','Birmingham']],
+ ['Who won four BRIT Awards, including Artist of the Year?',['Olivia Dean','Lola Young','RAYE','Charli XCX']],
+ ['Who won the Mercury Prize?',['RAYE','Wolf Alice','Sam Fender','Little Simz']],
+ ['How many nights did Harry Styles play at Wembley Stadium this summer?',['12','4','7','20']],
+ ['Why was there no Glastonbury this year?',['It was a planned year off','The farm flooded','They couldn’t find headliners','The council refused a licence']],
+ ['Who headlined the Super Bowl half-time show?',['Bad Bunny','Taylor Swift','Drake','Lady Gaga']],
+ ['What unexpected thing did Justin Bieber bring on stage at Coachella?',['A laptop','A hoover','A sofa','A lawnmower']],
+ ['Where did Taylor Swift and Travis Kelce get married?',['Madison Square Garden','Arrowhead Stadium','A castle in Scotland','A beach in the Bahamas']],
+ ['Who made the soundtrack for the new Wuthering Heights film?',['Charli XCX','Kate Bush','Lana Del Rey','Florence + The Machine']],
+ ['Who plays Doctor Doom in Avengers: Doomsday?',['Robert Downey Jr.','Pedro Pascal','Benedict Cumberbatch','Cillian Murphy']],
+ ['Who plays Telemachus in Christopher Nolan’s The Odyssey?',['Tom Holland','Timothée Chalamet','Jacob Elordi','Barry Keoghan']],
+ ['Which Disney Channel show had a 20th anniversary special?',['Hannah Montana','Lizzie McGuire','That’s So Raven','The Suite Life of Zack & Cody']],
+ ['Which sequel took more than a billion dollars at the box office?',['Toy Story 5','Cars 4','Madagascar 4','Happy Feet 3']]]),
+o:A([
+ ['Who became Prime Minister in July?',['Andy Burnham','Wes Streeting','Angela Rayner','Ed Miliband']],
+ ['Which game won Game of the Year at The Game Awards?',['Grand Theft Auto VI','007 First Light','Resident Evil Requiem','Phantom Blade Zero']],
+ ['Veronika the cow amazed scientists by doing what?',['Scratching herself with a brush','Opening gates','Counting to five','Recognising herself in a mirror']],
+ ['Oxford’s word of the year mashes two words together. What is it?',['Slopaganda','Cringefluencer','Botsplaining','Doomjogging']],
+ ['What was Cambridge Dictionary’s word of the year?',['Human','Goblin','Unplug','Beige']],
+ ['How much did a rare Pikachu card sell for in February?',['$16.5 million','$165,000','$1.65 million','$165 million']],
+ ['What is Apple’s first folding iPhone called?',['iPhone Duo','iPhone Fold','iPhone Flip','iPhone Origami']],
+ ['August’s total solar eclipse crossed Iceland and which other country?',['Spain','Greece','Ireland','Norway']],
+ ['Karl Bushby finished walking round the world in November. Which city did he walk home to?',['Hull','Leeds','Plymouth','Sunderland']],
+ ['Which spacecraft became the first thing we’ve made to get a full light-day from Earth?',['Voyager 1','New Horizons','Pioneer 10','Apollo 11']],
+ ['Whose books turned 100 this year?',['Winnie-the-Pooh','Paddington','The Gruffalo','Thomas the Tank Engine']],
+ ['A horse called Doughnut wandered into which shop in Harrogate?',['Marks & Spencer','Greggs','Bettys Tea Rooms','Primark']],
+ ['How much did Cornwall Council bill a Falmouth chef for, by mistake?',['£925 undecillion','£925 million','£9.25','£92,500'],{f:'An undecillion has 36 zeros.'}],
+ ['Alex Honnold climbed which skyscraper with no ropes in January?',['Taipei 101','The Shard','The Burj Khalifa','The Empire State Building']]]),
+// a few for each player, never labelled in the game
+ry:A([
+ ['Where did the Great Fire of London start?',['Pudding Lane','Fleet Street','Drury Lane','Baker Street']],
+ ['Which ship did Charles Darwin sail on?',['HMS Beagle','HMS Endeavour','HMS Bounty','HMS Victory']],
+ ['Britain and Zanzibar fought the shortest war in history in 1896. How long did it last?',['About 40 minutes','About 8 hours','2 days','A week']],
+ ['Who was the first woman in space?',['Valentina Tereshkova','Sally Ride','Mae Jemison','Helen Sharman']],
+ ['What is the spaceship in Alien called?',['Nostromo','Serenity','Event Horizon','Discovery One']],
+ ['In Back to the Future, what speed does the DeLorean need to reach?',['88 mph','77 mph','99 mph','121 mph']],
+ ['How does Captain Picard order his tea in Star Trek?',['Earl Grey, hot','Green, iced','Camomile, warm','Builder’s, two sugars']],
+ ['In Portal, what does the promised cake famously turn out to be?',['A lie','A bomb','A robot','Out of date']],
+ ['Minecraft’s Creeper began as a botched attempt to make which animal?',['A pig','A dog','A horse','A chicken']],
+ ['What is the hero of The Legend of Zelda called?',['Link','Zelda','Ganon','Epona']]]),
+ja:A([
+ ['What were Britney and Justin famously both dressed in at the 2001 American Music Awards?',['Denim','Leather','Velvet','Snakeskin']],
+ ['Who starred with Paris Hilton in The Simple Life?',['Nicole Richie','Kim Kardashian','Lindsay Lohan','Ashlee Simpson']],
+ ['In Mean Girls, on which day do they wear pink?',['Wednesday','Monday','Friday','Sunday']],
+ ['Crazy Frog beat which band to number one in 2005?',['Coldplay','Oasis','U2','Keane']],
+ ['What are the basketball team in High School Musical called?',['The Wildcats','The Bulldogs','The Tigers','The Jets']],
+ ['Which sector does Homer Simpson work in at the power plant?',['7G','4B','9F','12A']],
+ ['Who shot Mr Burns?',['Maggie','Smithers','Moe','Grampa']],
+ ['What is Principal Skinner’s real name?',['Armin Tamzarian','Waylon Smithers','Seymour Butz','Edna Krabappel']],
+ ['Which album did Taylor Swift re-record first?',['Fearless','Red','1989','Speak Now']],
+ ['Which of these is one of Taylor Swift’s cats?',['Olivia Benson','Phoebe Buffay','Buffy Summers','Rachel Green']],
+ ['What name did Taylor Swift use to secretly co-write a Calvin Harris hit?',['Nils Sjöberg','Becky Thomas','Drew Travis','Karma Jones']]]),
+lo:A([
+ flagQ('yellow, green and red',['#fdb913','#006a44','#c1272d'],['Lithuania','Bolivia','Ghana','Cameroon']),
+ flagQ('white, green and red',['#ffffff','#00966e','#d62612'],['Bulgaria','Hungary','Italy','Iran']),
+ flagQ('green, white and blue',['#1eb53a','#ffffff','#0072c6'],['Sierra Leone','Uzbekistan','Nigeria','Lesotho']),
+ flagQ('green, yellow and blue',['#009e60','#fcd116','#3a75c4'],['Gabon','Rwanda','Brazil','Tanzania']),
+ flagQ('red, blue and orange',['#d90012','#0033a0','#f2a800'],['Armenia','Mongolia','Venezuela','Romania']),
+ flagQ('red, white and black',['#ce1126','#ffffff','#000000'],['Yemen','Egypt','Syria','Poland']),
+ ['Which is the only country whose flag isn’t a rectangle or a square?',['Nepal','Bhutan','Switzerland','Qatar']],
+ ['What make is the Weasleys’ flying car?',['Ford Anglia','Morris Minor','Hillman Imp','Austin Allegro']],
+ ['What is Hagrid’s three-headed dog called?',['Fluffy','Fang','Norbert','Buckbeak']],
+ ['How many points is the Golden Snitch worth?',['150','50','100','200']],
+ ['Where did Arsenal play before the Emirates?',['Highbury','Upton Park','Maine Road','White Hart Lane']],
+ ['How many league games in a row did Arsenal’s Invincibles go unbeaten?',['49','38','42','60']],
+ ['What did the FIFA games change their name to?',['EA Sports FC','World Football','Ultimate Team','Kick Off']],
+ ['Who was on the cover of FIFA 18?',['Cristiano Ronaldo','Lionel Messi','Eden Hazard','Marco Reus']]]),
+ca:A([
+ ['What do you get if you add up every number from 1 to 100?',['5,050','1,000','5,000','10,100']],
+ ['How many sides does a dodecagon have?',['12','10','20','8']],
+ ['How many minutes are there in a week?',['10,080','7,200','14,400','100,800']],
+ ['How many spots are there on a pair of dice?',['42','36','40','48']],
+ ['What is 15% of 200?',['30','15','25','35']],
+ ['What is the capital of Turkey?',['Ankara','Istanbul','Izmir','Antalya']],
+ ['Which country is completely surrounded by South Africa?',['Lesotho','Eswatini','Malawi','Botswana']],
+ ['Which country has the most islands?',['Sweden','Indonesia','Greece','The Philippines'],{f:'It has more than 200,000 of them.'}],
+ ['What is the longest river in the UK?',['The Severn','The Thames','The Trent','The Tay']],
+ ['Which city was Juice WRLD from?',['Chicago','Atlanta','Houston','Los Angeles']],
+ ['Which rapper made “Godzilla” with Juice WRLD?',['Eminem','Drake','Travis Scott','Lil Uzi Vert']],
+ ['Which DJ made “Come & Go” with Juice WRLD?',['Marshmello','Calvin Harris','Diplo','David Guetta']],
+ ['Juice WRLD took part of his name from a film starring which rapper?',['Tupac Shakur','Ice Cube','50 Cent','Snoop Dogg']]]),
+sh:A([
+ ['What was Dennis Bergkamp famously afraid of?',['Flying','Spiders','Heights','Penalties']],
+ ['Who captained Arsenal to the Double in 1998?',['Tony Adams','Patrick Vieira','Martin Keown','David Seaman']],
+ ['Who scored Manchester United’s winner in the 1999 Champions League final?',['Ole Gunnar Solskjær','Teddy Sheringham','Dwight Yorke','Andy Cole']],
+ ['Whose ear did Mike Tyson bite in 1997?',['Evander Holyfield','Lennox Lewis','Frank Bruno','Riddick Bowe']],
+ ['At which Olympics did Steve Redgrave win his fifth gold?',['Sydney','Atlanta','Athens','Barcelona']],
+ ['Who captained England to the Rugby World Cup in 2003?',['Martin Johnson','Lawrence Dallaglio','Jonny Wilkinson','Will Carling']],
+ ['Where did Frankie Dettori win all seven races in one day in 1996?',['Ascot','Epsom','Aintree','York']],
+ ['Which team was Michael Schumacher driving for when he won his first F1 title?',['Benetton','Ferrari','Williams','McLaren']],
+ ['Ronnie O’Sullivan made the fastest ever 147 in 1997. About how long did it take?',['5 minutes','2 minutes','9 minutes','15 minutes']],
+ ['Who made “Three Lions” with Baddiel and Skinner?',['The Lightning Seeds','New Order','Ocean Colour Scene','Fat Les']],
+ ['Which band opened Live Aid at Wembley?',['Status Quo','Queen','Dire Straits','U2']],
+ ['Which guitarist built his own guitar using wood from a fireplace?',['Brian May','Eric Clapton','Jimmy Page','Mark Knopfler']],
+ ['Which Pink Floyd album has a pig flying over Battersea Power Station?',['Animals','The Wall','Wish You Were Here','Meddle']],
+ ['Who was the singer in Thin Lizzy?',['Phil Lynott','Paul Rodgers','Bon Scott','Rory Gallagher']],
+ ['Which Led Zeppelin album is “Stairway to Heaven” on?',['Led Zeppelin IV','Physical Graffiti','Houses of the Holy','Led Zeppelin II']]]),
+ni:A([
+ ['Who sang “No Diggity” in 1996?',['Blackstreet','Jodeci','Boyz II Men','Dru Hill']],
+ ['Which group sang “One Sweet Day” with Mariah Carey?',['Boyz II Men','Jodeci','Take That','Blackstreet']],
+ ['Who teamed up with Salt-N-Pepa on “Whatta Man”?',['En Vogue','TLC','SWV','Eternal']],
+ ['Who first recorded Whitney Houston’s “I Will Always Love You”?',['Dolly Parton','Patsy Cline','Aretha Franklin','Diana Ross']],
+ ['What did rave act Altern-8 wear on stage?',['Chemical suits and masks','Clown costumes','Astronaut suits','Dressing gowns']],
+ ['Who had a 1992 rave hit with “On a Ragga Tip”?',['SL2','Shut Up and Dance','The Shamen','Altern-8']],
+ ['Who had a number one with “Let Me Be Your Fantasy”?',['Baby D','N-Trance','Livin’ Joy','K-Klass']],
+ ['The 1994 law against raves described the music as having what?',['Repetitive beats','Excessive bass','Offensive tempo','Disorderly rhythm']],
+ ['Which Faithless track is about not being able to sleep?',['Insomnia','God Is a DJ','Salva Mea','We Come 1']],
+ ['Who wore the Union Jack dress at the 1997 BRIT Awards?',['Geri Halliwell','Emma Bunton','Naomi Campbell','Kate Moss']],
+ ['Who was the first to leave Take That?',['Robbie Williams','Jason Orange','Gary Barlow','Mark Owen']],
+ ['Who first hosted Gladiators with Ulrika Jonsson?',['John Fashanu','Jeremy Guscott','Ian Wright','Dale Winton']],
+ ['What is the coffee shop in Friends called?',['Central Perk','Café Nervosa','The Peach Pit','Monk’s']],
+ ['Which furry talking toy did everyone want for Christmas in 1998?',['Furby','Tamagotchi','Teletubby','Beanie Baby']],
+ ['Which group had a number one with “Never Ever”?',['All Saints','Eternal','B*Witched','Honeyz']]]),
+ge:A([
+ ['What is a group of flamingos called?',['A flamboyance','A parade','A blush','A wobble']],
+ ['What colour is a polar bear’s skin?',['Black','White','Pink','Grey']],
+ ['What shape is wombat poo?',['Cubes','Spirals','Perfect spheres','Triangles']],
+ ['Which country invented the Hawaiian pizza?',['Canada','Italy','USA','Australia']],
+ ['Bluetooth is named after what?',['A Viking king','A type of whale','A dentist','A Star Trek character']],
+ ['What is the dot over a lowercase “i” called?',['A tittle','A jot','A nib','A speck']],
+ ['Which planet has the most moons?',['Saturn','Jupiter','Uranus','Neptune']],
+ ['What was the first thing ever sold by scanning a barcode?',['Chewing gum','Baked beans','A newspaper','Washing powder']],
+ ['Which animal has fingerprints almost identical to ours?',['Koala','Sloth','Raccoon','Red panda']],
+ ['Which Tube line is pink?',['Hammersmith & City','Metropolitan','District','Victoria']],
+ ['What was the first toy advertised on American TV?',['Mr Potato Head','Barbie','Slinky','Etch A Sketch']],
+ ['Which bird can fly backwards?',['Hummingbird','Swift','Kingfisher','Kestrel']],
+ ['What does the Scoville scale measure?',['How hot a chilli is','How loud a noise is','How strong a wind is','How hard a rock is']],
+ ['Which country gave America the Statue of Liberty?',['France','Britain','Spain','Italy']],
+ ['Which vitamin do we get from sunlight?',['Vitamin D','Vitamin C','Vitamin A','Vitamin K']],
+ ['Which of these is NOT a weapon in Cluedo?',['Poison','Lead piping','Candlestick','Spanner']],
+ ['What is the cheapest property on a London Monopoly board?',['Old Kent Road','Whitechapel Road','Pentonville Road','The Angel Islington']],
+ ['In which year did Britain switch to decimal money?',['1971','1966','1975','1981']],
+ ['What is Yorkshire’s famous “Triangle” known for growing?',['Rhubarb','Hops','Turnips','Strawberries']],
+ ['Where is the smallest bone in your body?',['Your ear','Your nose','Your little toe','Your wrist']],
+ ['What is the heaviest organ inside your body?',['Liver','Brain','Heart','Lungs']],
+ ['Which metal is liquid at room temperature?',['Mercury','Lead','Tin','Silver']],
+ ['How long is a marathon?',['26.2 miles','24.6 miles','28.1 miles','30 miles']],
+ ['How many bones does an adult human have?',['206','186','226','306']],
+ ['What do you call a baby hedgehog?',['A hoglet','A spikelet','A pup','A kit']],
+ ['Which food can last for thousands of years without going off?',['Honey','Peanut butter','Cheddar','Marmite']],
+ ['Which language has the most native speakers?',['Mandarin Chinese','English','Spanish','Hindi']],
+ ['What is the largest desert in the world?',['Antarctica','The Sahara','The Gobi','The Kalahari'],{f:'A desert is about how little rain or snow falls, not how hot it is.'}],
+ ['What is the national animal of Australia?',['Red kangaroo','Koala','Wombat','Platypus']],
+ ['What was Dolly the sheep famous for being?',['A clone','The oldest sheep ever','The first sheep in space','A film star']]]),
+draw:[['Jellyfish'],['Ice cream van',['icecream']],['Sausage dog',['sausagedog','dachshund']],['Toilet roll',['toiletpaper','looroll']],['Hot tub',['jacuzzi']],['Roller coaster'],['Vampire',['dracula']],['Mermaid'],['Traffic warden',['warden']],['Barbecue',['bbq']],['Tattoo'],['Trampoline'],['Lighthouse'],['Octopus'],['Zombie'],['Scarecrow'],['Ninja'],['Treadmill'],['Selfie'],['Sleepwalking',['sleepwalk']],['Big Ben'],['Pizza'],['Washing machine'],['Hedgehog'],['Disco ball',['glitterball','disco']],['Camping',['tent']],['Unicorn'],['Skeleton'],['Umbrella'],['Cactus'],['Crying baby',['baby']],['Hangover',['hungover']],['Snail'],['Windmill',['windturbine']],['Marathon',['running']],['Dartboard',['darts']],['Helicopter'],['Submarine'],['Volcano'],['Pirate'],['Flamingo'],['Cheese toastie',['toastie']],['Fish and chips',['fishnchips','fishchips']],['Queue'],['Sandcastle'],['Wheelie bin',['wheelybin']],['Tug of war'],['Magician',['wizard']],['Bungee jump',['bungee']],['Toothache'],['Bagpipes'],['Giraffe'],['Tightrope'],['Mullet'],['Popcorn'],['Alien'],['Robot'],['Treasure map',['treasure']],['Snorkelling',['snorkel']],['Sumo wrestler',['sumo']],['Guinea pig',['hamster']],['Santa stuck in a chimney',['santa','fatherchristmas']],['Bad haircut',['haircut']]].map(([draw,acc])=>Q.push({q:'Draw it',draw,acc:acc||[],a:[draw]})-1),
+likely:['get stuck in a children’s swing','ring in sick and post a holiday photo','fail the theory test ten times','start a feud with a seagull','laugh at their own joke before the end','be recognised by the staff at Greggs','cry at a dog food advert','clog the toilet and say nothing','send a voice note longer than a podcast','lose the remote while holding it','fall over in front of a full bus stop','be banned from a buffet','ask to speak to the manager','buy a gym membership and go once','have a secret second dinner','wave back at someone who wasn’t waving at them','get lost in IKEA overnight','Google the answers to this quiz','wear pyjamas to the shop','be terrible in a hostage situation','claim to be “nearly ready” in a towel','talk through the whole film and then ask what happened','start a cult by accident','say “I could do that” at an art gallery','get beaten at chess by a pigeon','blame the dog','have 14,000 unread emails','forget everyone’s birthday including their own','snore loudly enough to get a noise complaint','burn a salad','argue with the self-checkout','pull a push door, twice','get a tattoo with a spelling mistake','survive a week with no phone and never shut up about it','use all the hot water','take 40 minutes to choose a film and then fall asleep','be caught singing in the car at the lights','lose at musical chairs and demand a rematch','bring one bag of crisps to a party and eat most of them','be the first one eaten by a bear','become famous for something embarrassing','nap through an earthquake','tell a waiter “you too” when he says enjoy your meal','own a drawer full of mystery cables','pack ten outfits for one night away','start decorating and abandon it halfway','get dumped by their own sat nav','think a cold is the plague','turn up a day early, or a day late','win the lottery and lose the ticket'].map(L)};
+// songs by flavour: [title, artist]. The wrong answers come from the same list
+const TRACKS={
+ j:[['Shake It Off','Taylor Swift'],['Murder on the Dancefloor','Sophie Ellis-Bextor'],['Cruel Summer','Taylor Swift'],['Umbrella','Rihanna'],['Sound of the Underground','Girls Aloud'],['Blank Space','Taylor Swift'],['Since U Been Gone','Kelly Clarkson'],['Bleeding Love','Leona Lewis'],['Hot N Cold','Katy Perry']],
+ c:[['Robbery','Juice WRLD'],['Lose Yourself','Eminem'],['All Girls Are the Same','Juice WRLD'],['God’s Plan','Drake'],['Wishing Well','Juice WRLD'],['Stronger','Kanye West'],['In da Club','50 Cent']],
+ s:[['Livin’ on a Prayer','Bon Jovi'],['The Boys Are Back in Town','Thin Lizzy'],['Don’t Stop Believin’','Journey'],['Walk of Life','Dire Straits'],['Thunderstruck','AC/DC'],['All Right Now','Free'],['Whole Lotta Love','Led Zeppelin'],['Africa','Toto'],['Wonderwall','Oasis'],['Smoke on the Water','Deep Purple']],
+ n:[['No Diggity','Blackstreet'],['Insomnia','Faithless'],['Say My Name','Destiny’s Child'],['Out of Space','The Prodigy'],['Creep','TLC'],['Rhythm Is a Dancer','Snap!'],['Never Ever','All Saints'],['Finally','CeCe Peniston'],['Children','Robert Miles']],
+ o:[['Dancing Queen','ABBA'],['Superstition','Stevie Wonder'],['Respect','Aretha Franklin'],['Billie Jean','Michael Jackson'],['Stayin’ Alive','Bee Gees'],['Twist and Shout','The Beatles'],['Go Your Own Way','Fleetwood Mac'],['I Wanna Dance with Somebody','Whitney Houston'],['Good Vibrations','The Beach Boys']],
+ m:[['Levitating','Dua Lipa'],['Espresso','Sabrina Carpenter'],['As It Was','Harry Styles'],['Bad Guy','Billie Eilish'],['Someone You Loved','Lewis Capaldi'],['Good 4 U','Olivia Rodrigo'],['Seventeen Going Under','Sam Fender']]};
+const SONG={};for(const g in TRACKS){const l=TRACKS[g];SONG[g]=l.map(([s,b],i)=>T('Name that song',[s+', '+b,...[1,2,4].map(o=>l[(i+o)%l.length].join(', '))],{song:s,by:b,g}))}
+const ROUNDS=[
+{n:'2026: the year in review',s:'Sport, showbiz and the properly odd stories',k:[]},
+{n:'Guess the song',s:self.QUIZ_CLIPS?'Sixties to now. Be quick, the clock starts with the music':'Sixties to now. Take turns to be the DJ',k:[],altn:'Quick-fire',alts:'Ten quick questions on anything'},
+{n:'Draw it',s:'One of you draws on your phone, everyone else races to type what it is',draw:1,k:BANK.draw,altn:'Odds and ends',alts:'Four more for luck'},
+{n:'A bit of everything',s:'No theme at all. History, science, films, football, flags',k:[]},
+{n:'Who’s that face?',s:'It starts as a few big squares and gets clearer. Shout too early at your peril',faces:1,k:[0,1,2,3,4,5,6,7,8,9].map(face=>T('Who is this?',['-'],{face}))},
+{n:'Most likely to',s:'Vote for the guilty party. Match the most popular pick to score 500',own:1,k:BANK.likely},
+{n:'The last lap',s:'Half 2026, half everything else. Your last chance for big points',k:[]}];
+// ---------- choosing a game's questions ----------
+const qid=k=>{const q=Q[k];return q.song?'song '+q.song:q.draw?'draw '+q.draw:q.t||q.q+q.a[0]};
+const seen=()=>store('localStorage','xq-seen')||{};
+function markSeen(ks){if(mode!=='host'||dev)return;const s=seen();for(const k of ks)if(Q[k].face==null)s[qid(k)]=now();store('localStorage','xq-seen',s)}
+const weave=ls=>{const o=[];for(let i=0;ls.some(l=>i<l.length);i++)for(const l of ls)if(i<l.length)o.push(l[i]);return o};
+function choose(solo){const d=new Date(),seed=solo?d.toDateString():String(Math.random()),old=solo?{}:seen(),got=new Set();
+ const shuf=(l,t)=>mix(l,seed+t).map(i=>l[i]),take=(l,n,t='')=>{const o=shuf(l,t+n).filter(k=>!got.has(k)).sort((a,b)=>(old[qid(a)]||0)-(old[qid(b)]||0)).slice(0,n);o.forEach(k=>got.add(k));return o},B=BANK,us=['ry','ja','lo','ca','sh','ni'];
+ const p=[];p[0]=weave([take(B.sb,4),take(B.sp,3),take(B.o,3)]);
+ p[3]=weave([shuf(us.map(u=>take(B[u],1,u)[0]),'a'),take(B.ge,4)]);
+ p[6]=weave([shuf([...take(B.sp,2),...take(B.sb,2),...take(B.o,1)],'b'),shuf([...shuf(us,'c').slice(0,3).map(u=>take(B[u],1,u)[0]),...take(B.ge,2)],'d')]);
+ p[1]=solo?weave([shuf(us.map(u=>take(B[u],1,u)[0]),'e'),take(B.ge,4)]):weave(shuf([['j',2],['s',2],['n',2],['o',2],['c',1],['m',1]],'f').map(([g,n])=>take(SONG[g],n,g)));
+ p[2]=solo?take(B.ge,4):take(B.draw,24);p[5]=take(B.likely,10);return p}
+const NOTE={C:60,D:62,E:64,F:65,'F#':66,G:67,A:69,B:71,C5:72,D5:74,E5:76,F5:77,G5:79};
+const TUNES=[[135,'E:1 E:1 F:1 G:1 G:1 F:1 E:1 D:1 C:1 C:1 D:1 E:1 E:1.5 D:.5 D:2'],[150,'E:1 E:1 B:1 B:1 A:1 G:1 F#:1 E:1 D:1 E:1 F#:1 G:1 A:1 B:3']];
+const COL=[['#ffe600','#e0a800'],['#ff7cc0','#e0378c'],['#6fe3ff','#1f9fd1'],['#b8f34a','#74b60f'],['#ff9550','#dd5a12'],['#ffffff','#c5c9ea'],['#d3b6ff','#9466e0'],['#7df5c4','#22b480']];
+
+const app=document.getElementById('app'),$=i=>document.getElementById(i),now=()=>Date.now();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mix=(a,s)=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;const o=a.map((_,i)=>i);for(let i=o.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=(h>>>8)%(i+1);[o[i],o[j]]=[o[j],o[i]]}return o};
+const store=(s,k,v)=>{try{if(v===undefined)return JSON.parse(self[s].getItem(k));if(v===null)self[s].removeItem(k);else self[s].setItem(k,JSON.stringify(v))}catch(e){return null}};
+// mode: '' home, host, join, solo. H = the game this device runs. D = what is on screen. me = player name on this device.
+let joined='',mode='',me='',H=null,D=null,mine=null,askAt=0,shown='',room,roomState='wait',ac,note='',hostPeer='';
+
+/* ---------- running a game (host or solo) ---------- */
+const pool=h=>(h.pick&&h.pick[2])||BANK.draw;
+const isDraw=d=>!!(d&&d.k!=null&&Q[d.k]&&Q[d.k].draw);
+const steps=h=>{const o=[];ROUNDS.forEach((r,ri)=>{let k=(h.pick&&h.pick[ri])||r.k;if(r.faces){k=k.slice(0,(h.fc||[]).length);if(!k.length)return}
+ if(r.faces){if(h.quick)k=k.slice(0,5)}else if(r.draw&&!h.solo)k=pool(h).filter((_,i)=>i%3===0).slice(0,h.quick?3:h.nd);else if(h.quick)k=k.slice(0,5);if(r.own)k=[...k.slice(0,Math.max(0,k.length-h.own.length)),...h.own.map(x=>({x}))];o.push({r:ri});k.forEach(q=>o.push(typeof q==='object'?{r:ri,x:q.x}:{r:ri,k:q}))});return o};
+const text=d=>d.x||Q[d.k].t,likely=d=>!!(d.x||(d.k!=null&&Q[d.k].t));
+const dur=d=>likely(d)?20:Q[d.k].draw?80:Q[d.k].face!=null?25:Q[d.k].tn!=null||Q[d.k].song?30:20;
+const blank=solo=>({g:Math.random().toString(36).slice(2,9),t:now(),ph:'lobby',i:-1,quick:false,own:[],pl:{},ans:{},tl:[],djs:{},ars:{},fc:[],pick:null,out:{},pg:'',dj:'',au:0,nd:6,wk:null,wd:null,dr:'',fd:[],solo:!!solo,dl:0,v:null});
+function newGame(solo){H=blank(solo);H.pick=choose(solo)}
+// a saved game may come from an older copy of this page: fill in anything it lacks
+const revive=h=>{const o=Object.assign(blank(),h);if(o.dl==null)o.dl=Infinity;return o};
+function on(){const s=new Set(me&&(mode==='host'||mode==='solo')?[me]:[]);if(room&&mode==='host')for(const p of room.peers()){const x=p.presence&&p.presence.p;if(x&&x.g===H.g&&typeof x.n==='string'&&!p.sameTab&&!H.out[x.n.slice(0,14)])s.add(x.n.slice(0,14))}return s}
+function publish(){
+ const st=steps(H),c=st[H.i]||{},live=on(),qs=st.filter(s=>s.k!=null||s.x);
+ const inR=st.filter(s=>s.r===c.r&&(s.k!=null||s.x));
+ const fq=c.k!=null&&Q[c.k].face!=null?H.fc[Q[c.k].face]:null;
+ D={g:H.g,i:H.i,f:fq?fq.o:undefined,rs:ROUNDS.map((_,i)=>i).filter(i=>st.some(s=>s.r===i)),pg:H.pg,out:Object.keys(H.out),t:H.t,ph:H.ph,dj:H.dj,au:H.au,w:H.ph==='cue'?H.wk:undefined,fd:H.ph==='ask'?H.fd:undefined,r:c.r,q:c.k!=null||c.x?inR.indexOf(c)+1:0,Q:inR.length,c:ROUNDS.map((_,i)=>st.filter(s=>s.r===i).length-1),k:H.wd!=null?H.wd:c.k,x:c.x,n:st.slice(0,H.i+1).filter(s=>s.k!=null||s.x).length,N:qs.length,v:H.v,
+  pl:Object.entries(H.pl).sort((a,b)=>b[1].s-a[1].s||a[0].localeCompare(b[0])).map(([n,p])=>[n,p.s,p.d,live.has(n)?1:0,H.ans[n]?1:0]),tl:H.ph==='end'?H.tl:undefined};
+ if(mode==='host'&&room)room.presence({host:D}).catch(()=>{});
+ save();render()}
+function collect(){
+ if(mode!=='host'||!H||!room)return;let ch=false;
+ for(const n of Object.keys(H.out))if(!room.peers().some(p=>{const x=p.presence&&p.presence.p;return x&&x.g===H.g&&x.n===n&&!p.sameTab})){delete H.out[n];ch=true}
+ for(const p of room.peers()){const x=p.presence&&p.presence.p;if(!x||x.g!==H.g||typeof x.n!=='string'||p.sameTab)continue;const n=x.n.slice(0,14);if(H.out[n])continue;
+  if(!Object.hasOwn(H.pl,n)){H.pl[n]={s:0,d:0};ch=true}
+  if(H.ph==='cue'&&H.wk&&n===H.dj&&x.pick&&x.pick.i===H.i&&H.wk.includes(x.pick.k)){H.wd=x.pick.k;return roll()}
+  if(H.wd!=null){if(n===H.dj&&x.d&&x.d.i===H.i&&typeof x.d.s==='string'&&x.d.s!==H.dr&&H.ph==='ask'){H.dr=x.d.s.slice(0,4000);paint($('cv'),H.dr)}
+   if(H.ph==='ask'&&n!==H.dj&&x.gs&&x.gs.i===H.i&&Array.isArray(x.gs.l))for(const g of x.gs.l.slice(-6))if(guess(n,g))ch=true;continue}
+  if(H.ph==='ask'&&x.a&&x.a.i===H.i&&n!==H.dj&&!Object.hasOwn(H.ans,n)){H.ans[n]={v:x.a.v,ms:Math.max(0,+x.a.ms||0)};ch=true}}
+ const k=[...on()].sort().join();if(k!==collect.k){collect.k=k;ch=true}
+ if(ch){publish();allIn()}}
+// a typed guess for the drawing; spelling can be a bit off
+const near=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
+function right(g,q){const x=flat(g).replace(/^(the|an|a)(?=.{4})/,'');return [flat(q.draw),...q.acc].some(w=>x===w||x.includes(w)||near(x,w)<=(w.length>8?2:w.length>4?1:0))}
+function guess(n,g){if(typeof g!=='string'||H.ans[n]||!H.pl[n])return false;g=g.trim().slice(0,30);if(!g)return false;
+ if(right(g,Q[H.wd])){H.ans[n]={v:0,ms:Math.max(0,now()-(H.dl-80000))};return true}
+ if(H.fd.some(f=>f[0]===n&&f[1]===g))return false;H.fd=[...H.fd,[n,g]].slice(-40);return true}
+function allIn(){if(H&&H.ph==='ask'&&!H.solo){const l=[...on()].filter(n=>n!==H.dj);if(l.length&&l.every(n=>H.ans[n]))H.dl=Math.min(H.dl,now()+700)}}
+function next(at){
+ if(H.ph==='lobby'){prep();H.ph='plan';return publish()}
+ const st=steps(H);H.i++;H.ans={};H.v=null;for(const p of Object.values(H.pl))p.d=0;mine=null;H.dj='';H.wk=H.wd=null;H.dr='';H.fd=[];ink='';hush();
+ const c=st[H.i];if(!c)H.ph='end';else if(isDraw(c)){H.ph='cue';H.dl=Infinity;H.au=0;const l=pool(H),j=l.indexOf(c.k);H.wk=l.slice(j,j+3);pickDJ();return publish()}else if(c.k!=null&&Q[c.k].song){H.ph='cue';H.dl=Infinity;H.au=self.QUIZ_CLIPS&&mode==='host'?1:0;if(!H.au)pickDJ();publish();if(H.au)cue();return}else if(c.k==null&&!c.x)H.ph='round';else{H.ph='ask';H.dl=(at||now())+dur(c)*1000;if(c.k!=null)markSeen([c.k])}
+ publish();const t=c&&c.k!=null?Q[c.k].tn:null;if(H.ph==='ask'&&t!=null&&mode==='host')tune(t)}
+// the DJ is whoever has done it least; the main screen only if nobody else is here, as it would give the song away
+function pickDJ(not){const c=H.wk?H.ars:H.djs,l=[...on()].sort();let o=l.filter(n=>n!==me&&n!==not);if(!o.length)o=l.filter(n=>n!==me);if(!o.length)o=l;
+ o.sort((a,b)=>(c[a]||0)-(c[b]||0));H.dj=o[0]||'';if(H.dj)c[H.dj]=(c[H.dj]||0)+1}
+let dev=store('localStorage','xq-dev')===true;
+function prep(){hush();H.fc=pickFaces();H.nd=Math.max(3,Math.min(8,on().size))}
+function jump(r){stop();if(H.ph==='lobby'||H.ph==='plan')prep();const st=steps(H),i=r==='end'?st.length:st.findIndex(s=>s.r===r&&s.k==null&&!s.x);if(i<0)return;H.i=i-1;H.ph='plan';next()}
+function skip(){stop();if(H.ph==='lobby'||H.ph==='end')return;next()}
+function devBar(){const b=$('dev');b.hidden=!(dev&&mode==='host'&&D);document.body.classList.toggle('deving',!b.hidden);if(b.hidden)return;const h='<strong>Dev mode: skip to</strong>'+ROUNDS.map((r,i)=>`<button data-jump="${i}" ${r.faces&&(H.ph==='lobby'||H.ph==='plan'?folk()<4:!H.fc.length)?'disabled':''} class="${D.ph!=='lobby'&&D.ph!=='plan'&&D.ph!=='end'&&D.r===i?'on':''}">${r.n}</button>`).join('')+'<button data-jump="end">Podium</button><button data-act="skip">Next step</button>';if(devBar.h!==h)b.innerHTML=devBar.h=h}
+function roll(){H.ph='ask';markSeen(H.wk||[steps(H)[H.i].k]);H.dl=now()+dur(steps(H)[H.i])*1000;publish()}
+function close(){
+ const c=steps(H)[H.i],len=dur(c)*1000;stop();
+ if(likely(c)){if(!H.solo){const v={};for(const a of Object.values(H.ans))if(Object.hasOwn(H.pl,a.v))v[a.v]=(v[a.v]||0)+1;const m=Math.max(0,...Object.values(v)),w=Object.keys(v).filter(n=>v[n]===m);H.v=v;
+   if(m){for(const [n,a] of Object.entries(H.ans))if(w.includes(a.v)){H.pl[n].d=500;H.pl[n].s+=500}H.tl.push([w.join(' and '),c.x||c.k])}}}
+ else for(const [n,a] of Object.entries(H.ans))if(a.v===0){const p=Math.round(1000-500*Math.min(1,a.ms/len));H.pl[n].d=p;H.pl[n].s+=p}
+ if(H.dj&&H.pl[H.dj]){const w=Object.values(H.ans).filter(a=>a.v===0).length,p=H.wd!=null?Math.min(900,w*300):w?500:0;H.pl[H.dj].d=p;H.pl[H.dj].s+=p}
+ H.ph='show';H.dl=H.solo&&!likely(c)?H.dl+7000:Infinity;publish()}
+setInterval(()=>{if(!H||(mode!=='host'&&mode!=='solo'))return;let n=0;
+ while(n++<200&&now()>=(H.dl==null?Infinity:H.dl)&&(H.ph==='ask'||(H.ph==='show'&&H.solo))){const at=H.dl;H.ph==='ask'?close():next(at)}},200);
+
+/* ---------- joining a game ---------- */
+function look(){
+ if(mode==='host')return collect();if(mode!=='join'||!room)return;
+ let best=null,bp;for(const p of room.peers()){const h=p.presence&&p.presence.host;if(h&&h.g&&Array.isArray(h.pl)&&!p.sameTab&&(!best||h.t>best.t)){best=h;bp=p.peer}}
+ if(!best){if(D&&D.ph!=='end'&&room.connected())note='Waiting for the host’s screen to come back…';return render()}
+ note='';if(me&&(best.out||[]).includes(me)&&joined===best.g){me='';joined='';ext={};room.presence({p:null}).catch(()=>{});note='The host removed you. Pick a name to come back.'}
+ else if(me&&joined&&joined!==best.g&&joined!==best.pg){me='';joined='';room.presence({p:null}).catch(()=>{})}
+ const nw=!D||D.g!==best.g;if(nw||D.n!==best.n){ext={};ink=''}
+ if(nw||D.n!==best.n||D.ph!==best.ph&&best.ph==='ask'){if(best.ph==='ask'){askAt=now();mine=null}}
+ D=best;if(nw&&me)hello();render()}
+const hello=a=>{if(D&&me)joined=D.g;if(room&&D&&me)room.presence({p:{g:D.g,n:me,a:a||null,...ext}}).catch(()=>{})};
+function answer(v){
+ if(mine!=null||!D||D.ph!=='ask'||!me||me===D.dj)return;mine=v;try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}
+ if(mode==='join'){hello({i:idx(),v,ms:now()-askAt})}
+ else{H.ans[me]={v,ms:Math.max(0,now()-(H.dl-dur(D)*1000))};publish();allIn();return}
+ render()}
+// position in the running order, worked out from question and round numbers
+const idx=()=>D.i!=null?D.i:D.n+D.r;
+
+/* ---------- faces: photos from the Faces folder on the laptop, shown on this screen only ---------- */
+let faces=null,fimg=null,fkey='';
+const person=f=>f.replace(/\.[a-z]+$/i,'').replace(/[_]+/g,' ').replace(/\s*(\(\d+\)|-?\s*\d+)$/,'').replace(/\s+/g,' ').trim();
+async function loadFaces(){if(!self.QUIZ_FACES)return;try{const r=await(await fetch('/faces')).json();faces={f:r.f.map(decodeURIComponent).filter(person),skip:r.skip}}catch(e){faces={f:[],skip:0}}if(D&&D.ph==='lobby')render()}
+const folk=()=>new Set((faces?faces.f:[]).map(f=>person(f).toLowerCase())).size;
+const jumble=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function pickFaces(){if(mode!=='host'||folk()<4)return [];const seen=new Set(),l=jumble(faces.f).filter(f=>{const k=person(f).toLowerCase();return !seen.has(k)&&seen.add(k)}),all=l.map(person),us=new Set([...NAMES,...Object.keys(H.pl)].map(x=>x.toLowerCase())),ours=l.filter(f=>us.has(person(f).toLowerCase())),rest=l.filter(f=>!ours.includes(f)),n=H.quick?5:10,o=ours.slice(0,H.quick?Math.max(3,n-rest.length):n),pick=[...o,...rest.slice(0,n-o.length)];
+ return jumble(pick).map(i=>{const n=person(i);return {i,o:jumble([[0,n],...jumble(all.filter(x=>x!==n)).slice(0,3).map((x,j)=>[j+1,x])])}})}
+const freshLine=()=>{const s=seen(),all=[...'sp sb o ry ja lo ca sh ni ge'.split(' ').flatMap(k=>BANK[k]),...BANK.likely,...Object.values(SONG).flat()],n=all.filter(k=>!s[qid(k)]).length;return `<p style="margin-top:14px"><strong>Questions:</strong> ${n} of ${all.length} not played yet on this computer.</p>`};
+const faceLine=()=>!self.QUIZ_FACES?'':`<p style="margin-top:14px" role="status"><strong>Faces:</strong> ${!faces?'checking…':folk()>=4?`${folk()} people ready.`:`${folk()?`only ${folk()} so far, and the round needs 4.`:'none yet, so that round is skipped.'} Put photos in the Faces folder, each named after the person.`}${faces&&faces.skip?` ${faces.skip} skipped: use JPG or PNG.`:''}</p><p style="margin-top:8px"><button class="btn quiet" style="background:#3d52ff" data-act="faces">Check the folder again</button></p>`;
+function paintFace(){const c=$('px');if(!c||!H||!H.fc||!D||D.k==null||Q[D.k].face==null)return;const f=H.fc[Q[D.k].face];if(!f)return;
+ if(fkey!==f.i){fkey=f.i;fimg=null;const m=new Image();m.onload=()=>{if(fkey!==f.i)return;const nw=m.naturalWidth,nh=m.naturalHeight,w=Math.min(nw,nh*.75),hh=w/.75,b=document.createElement('canvas');b.width=750;b.height=1000;const g=b.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(m,(nw-w)/2,(nh-hh)*.2,w,hh,0,0,750,1000);fimg=b;c.k='';paintFace()};m.src='/face?n='+encodeURIComponent(f.i)}
+ if(!fimg)return;const len=dur(D)*1000,p=D.ph==='show'?1:Math.min(1,Math.max(0,1-(H.dl-now())/len)/.85);
+ // squares across: 7 at the start, doubling as time passes
+ const across=p>=1?0:Math.round(7*Math.pow(2,Math.pow(Math.floor(p*16)/16,1.6)*5.2)),k=across+f.i;if(c.k===k)return;c.k=k;
+ const W=fimg.width,h=fimg.height;c.width=W;c.height=h;const g=c.getContext('2d');if(!across||across>=W)return g.drawImage(fimg,0,0);
+ let s=fimg,w=W,y=h;const tw=across,ty=Math.max(1,Math.round(across*h/W));while(w/2>tw){const n=document.createElement('canvas');n.width=Math.max(1,w=Math.round(w/2));n.height=Math.max(1,y=Math.round(y/2));n.getContext('2d').drawImage(s,0,0,n.width,n.height);s=n}
+ const z=document.createElement('canvas');z.width=tw;z.height=ty;z.getContext('2d').drawImage(s,0,0,tw,ty);g.imageSmoothingEnabled=false;g.drawImage(z,0,0,W,h)}
+setInterval(()=>paintFace(),100);
+
+/* ---------- drawing: strokes packed into a short string, e.g. " 0" + start + steps ---------- */
+let ext={},ink='',pen=0,sentAt=0,sendT;
+const AZ="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_.!~*'()",INKS=['#1c1c1c','#d3202f','#2466d8','#1f9a4a','#f2a900','#ffffff'],FULL=3200;
+function paint(cv,s){if(!cv)return;const w=cv.clientWidth,r=Math.min(2,devicePixelRatio||1);if(!w)return;cv.width=w*r;cv.height=w*.75*r;const g=cv.getContext('2d'),z=cv.width/400;g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.lineCap=g.lineJoin='round';
+ for(const k of String(s||'').split(' ')){if(k.length<5)continue;const v=i=>Math.max(0,AZ.indexOf(k[i]));let x=v(1)*71+v(2),y=v(3)*71+v(4);const c=v(0)%6;g.strokeStyle=INKS[c];g.lineWidth=(c===5?26:5)*z;g.beginPath();g.moveTo(x*z,y*z);g.lineTo(x*z+.1,y*z);for(let i=5;i+1<k.length;i+=2){x+=v(i)-35;y+=v(i+1)-35;g.lineTo(x*z,y*z)}g.stroke()}}
+function sendInk(){clearTimeout(sendT);if(!D||!isDraw(D)||D.ph!=='ask')return;const go=()=>{sentAt=now();if(mode==='host'){H.dr=ink}else{ext.d={i:idx(),s:ink};hello()}};const w=140-(now()-sentAt);w>0?sendT=setTimeout(go,w):go()}
+function redraw(){paint($('pad'),ink);const m=$('inkleft');if(m)m.style.width=Math.max(0,100-100*ink.length/FULL)+'%';sendInk()}
+function hookPad(){const p=$('pad');if(!p||p.on)return;p.on=1;document.querySelectorAll('[data-col]').forEach(b=>b.classList.toggle('on',+b.dataset.col===pen));let x=0,y=0,down=false;
+ const at=e=>{const b=p.getBoundingClientRect();return [Math.round((e.clientX-b.left)/b.width*399),Math.round((e.clientY-b.top)/b.height*299)].map((v,i)=>Math.max(0,Math.min(i?299:399,v)))};
+ const to=(a,b)=>{while((x!==a||y!==b)&&ink.length<FULL){const dx=Math.max(-35,Math.min(35,a-x)),dy=Math.max(-35,Math.min(35,b-y));ink+=AZ[dx+35]+AZ[dy+35];x+=dx;y+=dy}};
+ p.onpointerdown=e=>{e.preventDefault();if(ink.length>=FULL)return;try{p.setPointerCapture(e.pointerId)}catch(_){}down=true;[x,y]=at(e);ink+=' '+pen+AZ[x/71|0]+AZ[x%71]+AZ[y/71|0]+AZ[y%71];redraw()};
+ p.onpointermove=e=>{if(!down)return;const [a,b]=at(e);if(Math.hypot(a-x,b-y)<5)return;to(a,b);redraw()};
+ p.onpointerup=p.onpointercancel=e=>{if(down&&e.type==='pointerup'){to(...at(e));redraw()}down=false};redraw()}
+function tryGuess(v){v=v.trim().slice(0,30);if(!v)return;const l=$('tried');if(l)l.textContent='Not “'+v+'”? Keep guessing…';
+ if(mode==='host'){if(guess(me,v)){publish();allIn()}}else{const o=(ext.gs&&ext.gs.l)||[];ext.gs={i:idx(),l:[...o,v].slice(-6)};hello()}}
+
+/* ---------- sound ---------- */
+function arm(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}}
+let voices=[];
+function stop(){for(const o of voices)try{o.stop()}catch(e){}voices=[]}
+function tune(n){arm();stop();if(!ac)return;const [bpm,s]=TUNES[n];let t=ac.currentTime+.4;
+ for(const x of s.split(' ')){const [m,d]=x.split(':'),len=d*60/bpm;for(const [mul,v] of [[1,.28],[2,.1],[3,.04]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=440*Math.pow(2,(NOTE[m]-57)/12)*mul;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+len+.5);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.55);voices.push(o)}t+=len}}
+
+/* ---------- real songs: 30-second clips streamed from Deezer's public API, nothing saved ---------- */
+let aud=null,songs=null,test='';
+const flat=s=>s.normalize('NFD').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
+const jsonp=u=>new Promise((ok,no)=>{const f='dz'+Math.random().toString(36).slice(2),s=document.createElement('script'),end=()=>{clearTimeout(k);s.remove();self[f]=()=>{}},k=setTimeout(()=>{end();no(Error('slow'))},7000);
+ self[f]=d=>{end();ok(d)};s.onerror=()=>{end();no(Error('offline'))};s.src=u+'&output=jsonp&callback='+f;document.head.append(s)});
+async function find(song,by){
+ for(const q of [`artist:"${by}" track:"${song}"`,`${by} ${song}`]){const d=await jsonp('https://api.deezer.com/search?limit=25&q='+encodeURIComponent(q.replace(/’/g,"'")));
+  const hit=((d&&d.data)||[]).find(x=>x&&typeof x.preview==='string'&&x.preview.startsWith('https://')&&flat(x.title||'').startsWith(flat(song))&&flat((x.artist||{}).name||'').replace(/^the/,'')===flat(by).replace(/^the/,'')&&!/live|remix|karaoke|cover|instrumental|sped|slowed|cappella|acapella|demo/i.test(x.title.slice(song.length)));
+  if(hit)return hit}
+ throw Error('not found')}
+function hush(){if(aud){aud.pause();aud.removeAttribute('src');aud=null}}
+async function playSong(song,by){const x=await find(song,by);hush();const a=aud=new Audio(x.preview);
+ await Promise.race([a.play(),new Promise((_,no)=>setTimeout(()=>no(Error('slow')),8000))]);return x}
+function cue(){const g=H.g,i=H.i,s=Q[steps(H)[i].k],same=()=>H&&H.g===g&&H.i===i&&H.ph==='cue'&&H.au;
+ playSong(s.song,s.by).then(()=>{if(same())roll();else hush()}).catch(()=>{if(same()){hush();H.au=0;pickDJ();publish()}})}
+async function checkSongs(){const g=H.g,p=H.pick[1],no=new Set();songs={n:0,ok:0,all:p.length};let off=0;
+ for(let i=0;i<p.length;i++){for(let t=0;t<4;t++){const q=Q[p[i]];try{await find(q.song,q.by);songs.ok++;off=0;break}catch(e){if(e.message!=='not found'){off++;break}
+   no.add(p[i]);const o=SONG[q.g].filter(k=>!no.has(k)&&!p.includes(k));if(!o.length||!H||H.g!==g||H.ph!=='lobby')break;p[i]=o[Math.floor(Math.random()*o.length)]}}
+  if(!H||H.g!==g)return;songs.n++;if(off>2)songs.n=songs.all;if(mode==='host'&&D&&D.ph==='lobby')render();if(off>2)return}}
+const songLine=()=>!self.QUIZ_CLIPS||!songs?'':`<p style="margin-top:14px" role="status"><strong>Songs:</strong> ${songs.n<songs.all?`checking ${songs.n} of ${songs.all}…`:songs.ok===songs.all?`all ${songs.all} are ready.`:songs.ok?`${songs.ok} of ${songs.all} are ready. A player will play the others from their phone.`:'can’t reach Deezer. Players will take turns to play them from their phones.'}</p><p style="margin-top:8px"><button class="btn quiet" style="background:#3d52ff" data-act="test">${test||'Test the sound'}</button></p>`;
+
+/* ---------- confetti and effects (main screen only for sound) ---------- */
+let quiet=store('localStorage','xq-quiet')===true,bits=[],flying=false,lastTick=0;
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+function confetti(n){if(still.matches)return;const c=$('fx'),g=c.getContext('2d'),W=c.width=innerWidth,Hh=c.height=innerHeight,cs=['#ffe600','#ff5fb0','#6fe3ff','#b8f34a','#ffffff'];
+ for(let i=0;i<n;i++){const l=i%2;bits.push({x:l?0:W,y:Hh*.75,a:(l?1:-1)*(3+Math.random()*W/85),b:-(7+Math.random()*Hh/55),r:Math.random()*6,s:6+Math.random()*9,c:cs[i%5],t:0})}
+ if(flying)return;flying=true;let last=performance.now();const go=z=>{const k=Math.min(3,(z-last)/16.7);last=z;g.clearRect(0,0,c.width,c.height);bits=bits.filter(p=>p.y<c.height+30&&p.t<260);
+  for(const p of bits){p.t+=k;p.b+=.32*k;p.a*=1-.012*k;p.x+=p.a*k;p.y+=p.b*k;p.r+=.13*k;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.scale(1,Math.cos(p.r*2));g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);g.restore()}
+  if(bits.length)requestAnimationFrame(go);else{flying=false;g.clearRect(0,0,c.width,c.height)}};requestAnimationFrame(go)}
+function beep(l){if(quiet||mode!=='host'||!ac||ac.state!=='running')return;const t0=ac.currentTime+.02;for(const [f,at,len,type,v] of l){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'triangle';o.frequency.setValueAtTime(f,t0+at);g.gain.setValueAtTime(0,t0+at);g.gain.linearRampToValueAtTime(v||.16,t0+at+.01);g.gain.exponentialRampToValueAtTime(.001,t0+at+len);o.connect(g).connect(ac.destination);o.start(t0+at);o.stop(t0+at+len+.02)}}
+const SFX={go:[[392,0,.12],[523,.09,.12],[784,.18,.25]],yes:[[523,0,.14],[659,.1,.14],[784,.2,.14],[1047,.3,.4]],no:[[233,0,.25,'sawtooth',.07],[185,.22,.5,'sawtooth',.07]],round:[[262,0,.13],[330,.12,.13],[392,.24,.13],[523,.36,.5],[659,.36,.5],[784,.36,.5]],end:[[392,0,.16],[392,.18,.16],[392,.36,.16],[523,.54,.7],[659,.54,.7],[784,.54,.7],[587,1.2,.2],[659,1.4,.2],[784,1.6,1],[1047,1.6,1],[523,1.6,1]]};
+const noisy=()=>D&&D.k!=null&&Q[D.k]&&(Q[D.k].song||Q[D.k].tn!=null);
+function enter(){app.classList.remove('in');void app.offsetWidth;app.classList.add('in');clearTimeout(enter.t);enter.t=setTimeout(()=>app.classList.remove('in'),900);if(!D||!mode)return;
+ const host=mode==='host',p=D.pl.find(p=>p[0]===me),won=D.pl.some(p=>p[2]>0);
+ if(D.ph==='round')beep(SFX.round);if(D.ph==='ask'&&!noisy())beep(SFX.go);
+ if(D.ph==='show'){if(host&&!noisy())beep(won?SFX.yes:SFX.no);if(host?won:p&&p[2]>0)confetti(host?70:50)}
+ if(D.ph==='end'){beep(SFX.end);confetti(180);setTimeout(()=>confetti(140),1100);setTimeout(()=>confetti(140),2300)}}
+
+/* ---------- screens ---------- */
+const pal=n=>{const i=NAMES.indexOf(n);if(i>=0)return i;let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return h%8};
+const BODY=['M50 6C78 6 95 26 93 54 91 82 74 95 49 94 24 93 6 80 7 51 8 24 24 6 50 6Z','M20 14Q50 2 80 14 96 20 92 50 96 82 78 88 50 98 22 88 4 82 8 50 4 20 20 14Z','M50 4Q66 6 76 24 98 40 92 66 86 94 50 94 14 94 8 66 2 40 24 24 34 6 50 4Z','M14 40Q14 6 50 6 86 6 86 40L92 84Q80 96 70 86 60 98 50 87 40 98 30 86 20 96 8 84Z'];
+const EYES=['<circle cx="34" cy="44" r="11" fill="#fff"/><circle cx="66" cy="44" r="11" fill="#fff"/><circle cx="36" cy="46" r="5"/><circle cx="68" cy="46" r="5"/>','<path d="M20 36H46V48Q33 58 20 48ZM54 36H80V48Q67 58 54 48ZM44 38H56V42H44Z"/>','<circle cx="50" cy="42" r="17" fill="#fff"/><circle cx="53" cy="44" r="8"/>','<path d="M25 47Q34 35 43 47M57 47Q66 35 75 47" fill="none" stroke="#12124a" stroke-width="6" stroke-linecap="round"/>'];
+const GRIN=['<path d="M32 64Q50 84 68 64Z"/>','<path d="M34 66Q50 80 66 66" fill="none" stroke="#12124a" stroke-width="6" stroke-linecap="round"/>','<ellipse cx="50" cy="72" rx="10" ry="9"/>','<path d="M30 63H70Q68 82 50 82 32 82 30 63Z"/><path d="M36 63H64V69H36Z" fill="#fff"/>'];
+const face=(n,crown)=>{const i=pal(n);return `<svg class="face" viewBox="0 ${crown?-26:0} 100 ${crown?126:100}" aria-hidden="true" fill="#12124a"><path d="${BODY[i%4]}" fill="${COL[i][0]}"/><path d="M12 66Q30 92 60 90 86 86 90 60 94 86 70 92 26 100 12 66Z" fill="${COL[i][1]}"/>${EYES[(i*3+1)%4]}${GRIN[(i+(i>3?1:0))%4]}${crown?'<path d="M24 8L20 -20 36 -8 50 -25 64 -8 80 -20 76 8Z" fill="#fff" stroke="#12124a" stroke-width="4"/>':''}</svg>`};
+const baubles=(ns,min=0,kick)=>`<div id="tree">${[...ns,...Array(Math.max(0,min-ns.length)).fill(null)].map((n,i)=>`<div class="b ${n?'':'empty'}" style="--w:-${i*37%11/10}s">${n?face(n):'<svg class="face" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#ccd3ff" stroke-width="3" stroke-dasharray="9 8"/></svg>'}<span>${n?esc(n):'?'}</span>${n&&kick&&n!==me?`<button class="kick" data-kick="${esc(n)}" aria-label="Remove ${esc(n)}">Remove</button>`:''}</div>`).join('')}</div>`;
+const ball=(()=>{let s='';const c=['#ffffff','#cfe6ff','#8fb4ff','#ff9fd2','#ffe600','#6fe3ff'];for(let r=0;r<11;r++){const a=-Math.PI/2+(r+.5)*Math.PI/11,y=100+80*Math.sin(a),R=80*Math.cos(a),n=14;for(let k=0;k<n;k++){const b=-Math.PI/2+k*Math.PI/n,d=b+Math.PI/n,x1=100+R*Math.sin(b),x2=100+R*Math.sin(d),q=(r*7+k*5+r*k)%17,l=(100-x1)*.4+(100-y)*.6;s+=`<rect class="${q%4===0?'t':''}" style="animation-delay:-${q/7}s" x="${x1.toFixed(1)}" y="${(y-10.2*Math.cos(a*.6)).toFixed(1)}" width="${Math.max(1,x2-x1-1.2).toFixed(1)}" height="${(20*Math.cos(a*.75)).toFixed(1)}" rx="1.5" fill="${q<3?c[3+q]:l>30?c[0]:l>-10?c[1]:l>-45?c[2]:'#5a78e8'}"/>`}}return `<svg id="ball" viewBox="0 0 200 186" aria-hidden="true"><path d="M100 0V20" stroke="#fff" stroke-width="3"/><circle cx="100" cy="100" r="82" fill="#1722a8"/><rect x="88" y="12" width="24" height="10" rx="3" fill="#ccd3ff"/><g>${s}</g><path d="M62 44L66 56 78 60 66 64 62 76 58 64 46 60 58 56Z" fill="#fff"/><path d="M142 92L145 101 154 104 145 107 142 116 139 107 130 104 139 101Z" fill="#fff"/></svg>`})();
+const mark=([n,s,d,on,a])=>d>0?['ok','✓','Right']:n===D.dj?['','','']:a?['bad','✗','Wrong']:['bad','✗','No answer'];
+const board=(top=99,show)=>`<ol class="sc${show?' wide':''}">${D.pl.slice(0,top).map(p=>[...p.slice(0,3),show?mark(p):['','','']]).map(([n,s,d,m])=>`<li class="${m[0]||(n===me?'me':'')}"><span class="nm">${face(n)}<span>${m[1]?`<b aria-label="${m[2]}">${m[1]}</b> `:''}${esc(n)}${m[2]==='No answer'?' <small>no answer</small>':''}</span></span><span>${d?`<small>+${d}</small> `:''}${s}</span></li>`).join('')}</ol>`;
+const namePick=(go)=>`<div class="row names mid">${NAMES.map(n=>`<button data-name="${n}">${n}</button>`).join('')}</div><form data-form="name" class="row mid"><input type="text" id="nm" aria-label="Your name" maxlength="14" autocomplete="off" placeholder="Or type a name"><button class="btn">${go}</button></form>`;
+function home(){
+ const old=store('localStorage','xq6-host');const can=old&&old.H&&now()-old.H.t<288e5&&old.H.ph!=='end'&&old.H.ph!=='lobby';
+ return ball+`<div style="text-align:center;margin-top:10px"><h1 tabindex="-1">The Big Quiz of 2026</h1></div><p class="lead">Trivia, songs, drawing, faces and a bit of public shaming. Everyone answers on their own phone, and quick answers score more.</p>${baubles(NAMES)}
+ <div class="two"><div class="box"><h2>On the main screen</h2><p style="margin-top:8px">Use the laptop or TV everyone can see. It shows the questions and plays the tunes.</p><button class="btn" data-act="host">Host a game</button>${can?'<button class="btn quiet" data-act="resume">Go back to your last game</button>':''}</div>
+ <div class="box"><h2>On your phone</h2><p style="margin-top:8px">Get on the same Wi-Fi as this computer, then scan the code that appears when you host.</p><button class="btn" data-act="join">Join a game</button></div></div>`}
+const live=()=>roomState==='ok'?'':roomState==='wait'?'<p id="msg" role="status">Connecting…</p>':'<p id="msg" role="status">Can’t reach the quiz on the main screen.</p>';
+const rn=i=>mode==='solo'&&ROUNDS[i].altn||ROUNDS[i].n,rs=i=>mode==='solo'&&ROUNDS[i].alts||ROUNDS[i].s;
+const pos=()=>(D.rs||[]).indexOf(D.r)+1,many=()=>(D.rs||[]).length;
+const track=()=>`<div class="track" aria-hidden="true">${(D.rs||[]).map((i,j)=>`<i class="${i<D.r?'done':i===D.r?'cur':''}">${j+1}</i>`).join('')}</div>`;
+function view(){
+ if(!mode)return home();
+ const back='<button class="btn quiet" data-act="leave">Leave</button>',host=mode==='host',solo=mode==='solo';
+ if(mode==='join'&&!D)return `<div class="box" style="margin-top:24px;text-align:center"><h2 tabindex="-1">${me?`You’re ready, ${esc(me)}`:'Who are you?'}</h2>${me?'<p style="margin:10px 0">Waiting for someone to host a game on the main screen.</p>':namePick('That’s me')}${live()}<p style="margin-top:18px">${back}</p></div>`;
+ if(!me&&!host)return `<div class="box" style="margin-top:24px;text-align:center"><h2 tabindex="-1">Who are you?</h2>${solo?'<p style="margin-top:10px">Everyone opens this page on their own phone. Tap start together at each round, and your phones keep time with each other. Compare scores at the end.</p>':''}${namePick('That’s me')}${note?`<p id="msg">${note}</p>`:''}<p style="margin-top:18px">${back}</p></div>`;
+ if(D.ph==='lobby'){const ns=D.pl.filter(p=>p[3]).map(p=>p[0]);
+  if(solo)return `<div class="box" style="margin-top:24px;text-align:center"><h2 tabindex="-1">Ready, ${esc(me)}?</h2><p style="margin:12px 0">Wait until everyone is on this screen. Make sure you all pick the same length.</p><p><label for="len">Length</label> <select id="len"><option value="0">Full game, about 40 minutes</option><option value="1" ${H.quick?'selected':''}>Quick game, about 20 minutes</option></select></p><p class="row mid" style="margin-top:18px"><button class="btn" data-act="next">Everyone’s here</button>${back}</p></div>`;
+  return baubles(ns,host&&!ns.length?6:1,host)+(host?`<div style="text-align:center;margin-top:16px"><h1 tabindex="-1">${ns.length?ns.length+(ns.length===1?' player':' players')+' in':'Come and join in'}</h1></div>${live()}
+   <div class="two"><div class="box"><h2>Join on your phone</h2><div class="qr" style="margin:14px 0">${QR}</div><p style="overflow-wrap:anywhere">Get on the same Wi-Fi as this computer, then scan the code or type in <strong>${LINK}</strong>${self.QUIZ_ALT}</p></div>
+   <div class="box"><h2>Set up</h2><p style="margin-top:12px"><label for="len">Length</label><br><select id="len" style="max-width:100%"><option value="0">Full game, about 40 minutes</option><option value="1" ${H.quick?'selected':''}>Quick game, about 20 minutes</option></select></p>
+   <form data-form="own" style="margin-top:14px"><label for="own">Add your own “most likely to”</label><div class="row" style="margin-top:4px"><input type="text" id="own" maxlength="80" autocomplete="off" placeholder="burn the pigs in blankets" style="flex:1 1 180px"><button class="btn quiet" style="background:#3d52ff">Add</button></div></form>${H.own.length?`<ul class="mine">${H.own.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:''}
+   ${freshLine()}${songLine()}${faceLine()}<p style="margin-top:14px"><button class="btn quiet" style="background:#3d52ff" data-act="dev">${dev?'Turn off dev mode':'Dev mode'}</button></p>
+   <p style="margin-top:14px">${me?`Playing on this screen as ${esc(me)}. <button class="btn quiet" style="background:#3d52ff" data-act="unplay">Stop</button>`:'Only have phones? Pick your name to play on this screen too:'}</p>${me?'':`<div class="row names">${NAMES.filter(n=>!ns.includes(n)).map(n=>`<button data-name="${n}">${n}</button>`).join('')}</div>`}</div></div>
+   <p class="row mid" style="margin-top:22px"><button class="btn" data-act="next" ${ns.length?'':'disabled'}>Start the quiz</button>${back}</p>`
+  :`<div style="text-align:center;margin-top:18px"><h1 tabindex="-1">You’re in, ${esc(me)}</h1><p class="lead">Look out for your character on the main screen. The quiz starts when the host is ready.</p>${back}</div>`)}
+ if(D.ph==='plan')return `<div style="text-align:center;padding-top:22px"><h1 tabindex="-1">Tonight’s rounds</h1><p class="lead" style="margin-bottom:8px">Answer fast: a correct answer is worth up to 1,000 points.</p></div><ol class="plan">${D.rs.map((i,j)=>[ROUNDS[i],i,j]).map(([r,i,j])=>`<li><b>${j+1}</b><span><strong>${rn(i)}</strong><br>${rs(i)}</span><em>${D.c[i]} ${r.draw&&!solo?'drawings':'questions'}</em></li>`).join('')}</ol><div style="text-align:center">${host||solo?'<button class="btn" data-act="next">On to round 1</button>':'<p>The host will start round 1 in a moment.</p>'}</div>`;
+ if(D.ph==='round'){const r=ROUNDS[D.r];return `<div style="text-align:center;padding-top:26px">${track()}<div class="star">${pos()}</div><p style="font-weight:900;font-size:22px">Round ${pos()} of ${many()}</p><h1 tabindex="-1">${rn(D.r)}</h1><p class="lead">${rs(D.r)}.</p>${host?'<button class="btn" data-act="next">Start this round</button>':solo?'<p style="margin-bottom:12px">Count down from three, then all tap together.</p><button class="btn" data-act="next">Start this round</button>':'<p>Get ready…</p>'}${D.r?board():''}</div>`}
+ if(D.ph==='end'){const [a,b,c]=D.pl,w=D.pl.filter(p=>a&&p[1]===a[1]);
+  if(solo)return `<div style="text-align:center;padding-top:26px"><p>${esc(me)}, you scored</p><h1 tabindex="-1" style="font-size:clamp(70px,20vw,140px)">${a[1]}</h1><p class="lead">Hold up your phones. Highest score wins.</p>${back}</div>`;
+  const step=(p,h)=>p?`<div class="${p[1]===a[1]?'w':''}" style="min-height:${p[1]===a[1]?210:h}px">${face(p[0],p[1]===a[1])}<strong>${esc(p[0])}</strong>${p[1]}</div>`:'';
+  return `<div style="text-align:center;padding-top:26px"><h1 tabindex="-1">${!a?'No players this time':w.length>1?'It’s a tie!':esc(a[0])+' wins the whole thing!'}</h1><div class="pod">${step(b,160)}${step(a,210)}${step(c,125)}</div>${board()}${(D.tl||[]).length?`<h2>Officially most likely to…</h2><ul class="tit">${D.tl.map(([n,k])=>`<li><strong>${esc(n)}</strong>: ${esc(typeof k==='number'?(Q[k]||{}).t||'':k)}</li>`).join('')}</ul>`:''}<p class="row mid">${host?'<button class="btn" data-act="again">Play again</button>':''}${back}</p></div>`}
+ if(isDraw(D)&&(D.ph==='cue'||D.ph==='ask'||D.ph==='show')){
+  const q=Q[D.k],mineTurn=!!me&&me===D.dj,artist=esc(D.dj||'Nobody'),got=D.pl.filter(p=>p[4]&&p[0]!==D.dj),p=D.pl.find(p=>p[0]===me)||[me,0,0,0,0];
+  const top=`${track()}<div class="row top"><strong>Round ${pos()} of ${many()}: ${rn(D.r)}</strong><span>Drawing ${D.q} of ${D.Q}</span></div>`,blanks=`<p class="blanks" aria-label="${q.draw.replace(/[^ ]/g,'').length} letters">${q.draw.split(' ').map(w=>`<span>${w.replace(/./g,'_ ')}</span>`).join(' ')}</p>`.replace(/aria-label="[^"]*"/,`aria-label="${q.draw.split(' ').map(w=>w.length).join(' and ')} letters"`);
+  if(D.ph==='cue')return top+(mineTurn?`<div class="ask"><h2 tabindex="-1">You’re drawing! Pick one</h2><div class="picks">${(D.w||[]).map(k=>`<button class="btn" data-pick="${k}">${Q[k].draw}</button>`).join('')}</div></div><p class="lead">You’ll have 80 seconds. No letters or numbers. You score for everyone who gets it.</p>`:`<div class="ask"><h2 tabindex="-1">${artist} is choosing what to draw</h2><p style="margin-top:10px">${host?'Get ready to guess.':'Watch the main screen and get ready to type.'}</p></div>`)+(host?'<p class="row mid"><button class="btn quiet" data-act="swap">Pick another artist</button></p>':'');
+  if(D.ph==='ask'){const time='<div class="time"><i id="bar"></i></div>';
+   if(mineTurn)return top+time+`<h2 tabindex="-1" style="text-align:center;margin:12px 0">Draw: ${q.draw}</h2><canvas id="pad" class="cv" aria-label="Drawing area"></canvas><div class="inks">${INKS.map((c,i)=>`<button data-col="${i}" aria-label="${['Black','Red','Blue','Green','Yellow','Rubber'][i]}" style="background:${c}">${i===5?'Rub':''}</button>`).join('')}<button class="btn quiet" data-act="undo">Undo</button><button class="btn quiet" data-act="wipe">Clear</button></div><p style="font-size:15px;margin-top:8px">Ink left</p><div class="time" style="height:8px"><i id="inkleft"></i></div>`+(host?'<p style="margin-top:14px"><button class="btn quiet" data-act="close">Show the answer now</button></p>':'');
+   const form=me?p[4]?'<p class="res" style="text-align:center;margin-top:16px">You got it!</p>':`<form data-form="gs" class="row" style="margin-top:14px"><input type="text" id="gs" aria-label="Your guess" maxlength="30" autocomplete="off" autocapitalize="off" placeholder="Type your guess" style="flex:1 1 180px"><button class="btn">Guess</button></form><p id="tried" role="status" style="margin-top:10px"></p>`:'';
+   if(!host)return top+time+`<div class="ask"><h2 tabindex="-1">What is ${artist} drawing?</h2>${blanks}</div>`+form;
+   return top+time+`<div class="easel"><canvas id="cv" class="cv" aria-label="The drawing"></canvas><div><h2 tabindex="-1">What is ${artist} drawing?</h2>${blanks}<p><strong>${got.length}</strong> of ${D.pl.filter(p=>p[3]&&p[0]!==D.dj).length} got it${got.length?': '+got.map(p=>esc(p[0])).join(', '):''}</p><ul class="feed">${(D.fd||[]).slice(-6).map(f=>`<li><strong>${esc(f[0])}:</strong> ${esc(f[1])}</li>`).join('')}</ul>${form}<p style="margin-top:12px"><button class="btn quiet" data-act="close">Show the answer now</button></p></div></div>`}
+  const res=me?`<p class="res ${p[2]?'ok':mineTurn?'':'bad'}">${p[2]?'+'+p[2]+(mineTurn?' for your drawing':''):mineTurn?'Nobody got it. Tough crowd':'Not this time'}</p>`:'';
+  return top+(host?`<div class="easel"><canvas id="cv" class="cv" aria-label="The drawing"></canvas><div><p>${artist} drew</p><h2 tabindex="-1">${q.draw}</h2>${res}<p style="margin-top:14px"><button class="btn" data-act="next">Next</button></p>${board(12,1)}</div></div>`:`<div class="ask"><p>${mineTurn?'You':artist} drew</p><h2 tabindex="-1">${q.draw}</h2></div><div style="text-align:center">${res}<p style="margin-top:8px">Your score: ${p[1]}</p></div>`)}
+ if(D.ph==='cue'){const s=Q[D.k],u=encodeURIComponent(s.song+' '+s.by),top=`${track()}<div class="row top"><strong>Round ${pos()} of ${many()}: ${rn(D.r)}</strong><span>Question ${D.q} of ${D.Q}</span></div>`;
+  const dj=!D.au&&me&&me===D.dj?`<div class="ask"><p>You’re the DJ. Keep it secret and play</p><h2 tabindex="-1" style="margin:8px 0 4px">${s.song}</h2><p>${s.by}</p><p class="row mid" style="margin-top:18px"><a class="btn" target="_blank" rel="noopener" href="https://open.spotify.com/search/${u}">Find it on Spotify</a><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${u}">Find it on YouTube</a></p></div><p class="lead">Turn it up and hide your screen. Once it’s playing, someone starts the clock on the main screen. You get 500 if anyone guesses it.</p>`:'';
+  if(D.au)return top+`<div class="ask"><h2 tabindex="-1">Next song coming up…</h2><p style="margin-top:10px">${host?'Turn the sound up.':'Listen to the main screen. The answers appear when the music starts.'}</p></div>`+(host?'<p class="row mid"><button class="btn quiet" data-act="cue">Not playing? Try again</button></p>':'');
+  return top+(dj||`<div class="ask"><h2 tabindex="-1">${D.dj?esc(D.dj)+' is the DJ':'We need a DJ'}</h2><p style="margin-top:10px">${host?D.dj?'The song is on their phone. Start the clock when you can hear it.':'Nobody is connected at the moment.':'Listen out. The answers appear when the clock starts.'}</p></div>`)+(host?`<p class="row mid"><button class="btn" data-act="roll">It’s playing, start the clock</button><button class="btn quiet" data-act="swap">Pick another DJ</button></p>`:'')}
+ // ask and show
+ const ask=D.ph==='ask',lk=likely(D),q=lk?null:Q[D.k],isDJ=!!me&&me===D.dj,can=ask&&me&&mine==null&&!isDJ;
+ const fc=!lk&&q.face!=null;const names=lk?(solo?NAMES.includes(me)?NAMES:[...NAMES,me]:D.pl.map(p=>p[0]).sort()):0;
+ const os=lk?names.map(n=>[n,n]):(q.face!=null?[]:mix(q.a,D.k+q.q)).map(o=>[o,q.a[o]]).concat(fc?D.f||[]:[]);
+ const m=lk&&D.v?Math.max(0,...Object.values(D.v)):0;
+ const p=D.pl.find(p=>p[0]===me)||[me,0,0];
+ const opts=`<div class="opts ${lk?'ppl':''}">${os.map(([v,l],i)=>{const win=!ask&&(lk?m>0&&D.v[v]===m:v===0),cls=(win?'right ':!ask&&!(lk&&solo)?'dim ':ask&&mine!=null&&mine!==v?'dim ':'')+(mine===v?'pick':'');
+  return `<button class="o ${cls}" style="--c:${COL[lk?i%8:i][0]}" data-v="${i}" ${can?'':'disabled'}>${lk?face(v):''}<span>${esc(l)}</span>${!ask&&lk&&D.v&&D.v[v]?`<span>${D.v[v]}</span>`:win&&!lk?'<span>Correct</span>':''}</button>`}).join('')}</div>`;
+ view.os=os;
+ let after='';
+ if(ask)after=host?`<p>${D.pl.filter(p=>p[4]&&p[0]!==D.dj).length} of ${D.pl.filter(p=>p[3]&&p[0]!==D.dj).length} answered</p><p style="margin-top:10px"><button class="btn quiet" data-act="close">Show the answer now</button></p>`:isDJ?'<p class="res">Keep it playing</p>':mine!=null?'<p class="res">Locked in</p>':'';
+ else{const said=lk?(solo?'<p style="margin-bottom:12px">Shout out who you picked. If yours was the most popular, take the points.</p>':m?'':'<p>Nobody voted!</p>'):(q.f?`<p>${q.f}</p>`:'');
+  after=(me&&!(lk&&solo)?`<p class="res ${p[2]?'ok':isDJ?'':'bad'}">${isDJ?p[2]?'+500 for the DJ':'Nobody got it':p[2]?`+${p[2]}${lk?' for matching the crowd':''}`:mine==null?'Out of time':lk?'Not the popular choice':'Not this time'}</p>`:'')+said+
+  (lk&&solo?`<p class="row mid"><button class="btn quiet" data-act="match" ${p[2]?'disabled':''}>${p[2]?'500 points added':'Mine was the favourite'}</button><button class="btn" data-act="next">Next, all together</button></p>`:'')+
+  (host?`<p style="margin-top:14px"><button class="btn" data-act="next">Next</button></p>`+board(12,1):solo?`<p>Your score: ${p[1]}</p>`:'<p style="margin-top:8px">Your score: '+p[1]+'</p>')}
+ if(fc&&host)return `${track()}<div class="row top"><strong>Round ${pos()} of ${many()}: ${rn(D.r)}</strong><span>Question ${D.q} of ${D.Q}</span></div>${ask?'<div class="time"><i id="bar"></i></div>':''}<div class="easel"><canvas id="px" class="px" role="img" aria-label="Photo of the mystery face"></canvas><div class="side"><h2 tabindex="-1">${q.q}</h2>${opts}<div class="after" role="status">${after}</div></div></div>`;
+ return `${track()}<div class="row top"><strong>Round ${pos()} of ${many()}: ${rn(D.r)}</strong><span>Question ${D.q} of ${D.Q}</span></div>${ask?'<div class="time"><i id="bar"></i></div>':''}
+ <div class="ask"><h2 tabindex="-1">${lk?`Who’s most likely to ${esc(text(D))}?`:q.q}</h2>${q&&q.flag?`<div class="flag" role="img" aria-label="Flag with ${q.l} horizontal stripes">${q.flag.map(c=>`<span style="background:${c}"></span>`).join('')}</div>`:''}
+ ${q&&q.tn!=null&&ask?host||solo?`<p style="margin-top:16px"><button class="btn" data-act="tune">${solo?'Play the tune (one phone only)':'Play it again'}</button></p>`:'<p style="margin-top:10px">Listen to the main screen</p>':''}${q&&q.song&&D.au?ask?host?'<p style="margin-top:14px"><button class="btn" data-act="replay">Play it from the start</button></p>':'<p style="margin-top:10px">Listen to the main screen</p>':host?`<p style="margin-top:10px"><small>Song clip from <a style="color:inherit" target="_blank" rel="noopener" href="https://www.deezer.com/search/${encodeURIComponent(q.song+' '+q.by)}">Deezer</a></small></p>`:'':''}</div>${opts}<div class="after" style="text-align:center" role="status">${after}</div>`}
+function render(){
+ const h=view();devBar();if(h===shown)return;
+ const f=document.activeElement,id=f&&f.id,val=f&&f.tagName==='INPUT'?f.value:null,where=mode+(D?D.ph+D.n+D.r:'');
+ const keep=['own','nm','gs'].map(i=>[i,$(i)&&$(i).value]);
+ shown=h;app.innerHTML=h;const mu=$('mute');mu.hidden=mode!=='host';mu.textContent=quiet?'Effects off':'Effects on';for(const [i,v] of keep)if(v&&$(i))$(i).value=v;
+ if(where!==render.w){render.w=where;scrollTo(0,0);enter();const t=app.querySelector('h1[tabindex],h2[tabindex]');if(t)t.focus({preventScroll:true})}
+ else if(id&&$(id)){$(id).focus();if(val!=null)try{$(id).setSelectionRange(99,99)}catch(e){}}
+ hookPad();paintFace();if($('cv')&&H)paint($('cv'),H.dr);bar()}
+function bar(){const b=$('bar');if(!b||!D)return;const len=dur(D)*1000,left=mode==='join'?askAt+len-now():H.dl-now();b.style.transform=`scaleX(${Math.max(0,Math.min(1,left/len))})`;const s=Math.max(0,Math.ceil(left/1000)),w=b.parentNode;w.dataset.s=s;w.classList.toggle('hurry',s<=5);if(s<=5&&s>0&&s!==lastTick&&!noisy())beep([[s===1?1175:880,0,.08,'square',.05]]);lastTick=s}
+setInterval(bar,100);
+
+/* ---------- remembering, input ---------- */
+const dump=()=>({ver:6,mode,me,joined,H,at:now()});
+addEventListener('pagehide',()=>{if(mode==='join')save()});
+function save(){store('sessionStorage','xq6',dump());if(mode==='host')store('localStorage','xq6-host',{H,me})}
+function awake(){try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}}
+function leave(){stop();hush();if(room)room.presence({host:null,p:null}).catch(()=>{});mode=self.QUIZ_HOST?'':'join';me='';H=D=mine=null;note='';store('sessionStorage','xq6',null);render()}
+function setName(n){
+ n=n.trim().slice(0,14);if(!n)return;
+ if(mode==='join'&&D&&D.pl.some(p=>p[0].toLowerCase()===n.toLowerCase()&&p[3])){note=`${esc(n)} is already in. Pick another name.`;return render()}
+ if(D&&mode==='join'){const o=D.pl.find(p=>p[0].toLowerCase()===n.toLowerCase());if(o)n=o[0]}
+ note='';me=n;
+ if(mode==='join'){hello();save();render()}else{H.pl[me]=H.pl[me]||{s:0,d:0};publish()}}
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.form;
+ if(f==='name')setName($('nm').value);
+ if(f==='gs'){const i=$('gs'),v=i.value;i.value='';tryGuess(v)}
+ if(f==='own'){const i=$('own'),v=i.value.trim().replace(/\?+$/,'');if(v&&H.own.length<10){H.own.push(v);i.value='';publish()}}});
+document.addEventListener('change',e=>{if(e.target.id==='len'&&H){H.quick=e.target.value==='1';publish()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='mute'){quiet=!quiet;store('localStorage','xq-quiet',quiet);b.textContent=quiet?'Effects off':'Effects on';return}const {act,name,v}=b.dataset;
+ if(name)return setName(name);if(v!=null)return answer(view.os[+v][0]);
+ if(act)awake();
+ if(act==='host'||act==='resume')arm();
+ if(act==='host'){mode='host';me='';newGame();publish();look();if(self.QUIZ_CLIPS)checkSongs();loadFaces()}
+ if(act==='resume'){const o=store('localStorage','xq6-host');mode='host';me=o.me||'';try{H=revive(o.H);publish()}catch(e){store('localStorage','xq6-host',null);leave()}}
+ if(act==='join'){mode='join';me='';joined='';D=null;look();render()}
+ if(act==='solo'){mode='solo';newGame(true);D={ph:'lobby',pl:[]};render()}
+ if(act==='leave'){leave()}
+ if(act==='next'){arm();if(H.ph==='lobby'&&mode==='host'){const l=on();for(const n of Object.keys(H.pl))if(!l.has(n))delete H.pl[n]}next()}
+ if(act==='close'&&H.ph==='ask')close();
+ if(act==='cue'&&H.ph==='cue')cue();
+ if(act==='replay'){if(aud){aud.currentTime=0;aud.play().catch(()=>{})}else{const s=Q[D.k];playSong(s.song,s.by).catch(()=>{})}}
+ if(b.dataset.jump!=null){arm();return jump(b.dataset.jump==='end'?'end':+b.dataset.jump)}
+ if(act==='skip'){arm();skip()}
+ if(act==='dev'){dev=!dev;store('localStorage','xq-dev',dev);render()}
+ if(act==='faces'){faces=null;render();loadFaces()}
+ if(act==='test'){if(aud){hush();test='';render()}else{test='Finding a song…';render();playSong('Don’t Stop Me Now','Queen').then(()=>{test='Can you hear Queen? Tap to stop'}).catch(()=>{test='No sound. Try again'}).then(render)}}
+ if(b.dataset.kick!=null){const n=b.dataset.kick;H.out[n]=1;delete H.pl[n];publish();return}
+ if(b.dataset.pick!=null){const k=+b.dataset.pick;if(mode==='host'){if(H.ph==='cue'){H.wd=k;roll()}}else{ext.pick={i:idx(),k};hello();b.textContent='Here we go…'}}
+ if(b.dataset.col!=null){pen=+b.dataset.col;document.querySelectorAll('[data-col]').forEach(x=>x.classList.toggle('on',x===b))}
+ if(act==='undo'){ink=ink.slice(0,Math.max(0,ink.lastIndexOf(' ')));redraw()}
+ if(act==='wipe'){ink='';redraw()}
+ if(act==='next')test='';
+ if(act==='roll'&&H.ph==='cue')roll();
+ if(act==='swap'&&H.ph==='cue'){pickDJ(H.dj);publish()}
+ if(act==='tune')tune(Q[D.k].tn);
+ if(act==='match'){H.pl[me].d=500;H.pl[me].s+=500;publish()}
+ if(act==='unplay'){delete H.pl[me];me='';publish()}
+ if(act==='again'){const o=H;newGame();H.pg=o.g;if(self.QUIZ_CLIPS)checkSongs();H.quick=o.quick;H.own=o.own;if(me)H.pl[me]={s:0,d:0};publish()}});
+
+const restore=d=>{let s=d&&d.S||store('sessionStorage','xq6');
+ if(s&&s.ver===6&&s.mode&&now()-s.at<288e5){mode=s.mode;me=s.me||'';joined=s.joined||'';H=s.H?revive(s.H):null;if(mode!=='join'){if(!me&&mode==='solo')D={ph:'lobby',pl:[]};else publish()}}
+ if(!mode&&!self.QUIZ_HOST)mode='join';
+ render()};
+// never let a bad saved game stop the page from opening
+const start=d=>{try{restore(d)}catch(e){store('sessionStorage','xq6',null);store('localStorage','xq6-host',null);mode=self.QUIZ_HOST?'':'join';me='';joined='';H=D=mine=null;shown='';render()}};
+const c=window.claude,hot=c&&c.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({S:dump()}));
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+const fail=()=>{roomState='no';render()};
+if(c&&c.use)c.use('room').then(r=>{if(!r)return fail();room=r;roomState=r.connected()?'ok':'wait';
+ r.onPeers(look,fail);r.onConnection(ok=>{if(ok)roomState='ok';else if(roomState==='ok')roomState='wait';if(ok&&mode==='host')publish();if(ok&&mode==='join')hello();render()},fail);
+ if(mode==='host')publish();look()}).catch(fail);else fail();
+}
+</script>
+</body>
+</html>
