@@ -97,6 +97,7 @@ body.deving #app{padding-right:190px}
 #dev{position:fixed;right:0;top:0;bottom:0;margin:auto;height:max-content;max-height:100%;overflow:auto;width:172px;background:#0d1470;border-radius:16px 0 0 16px;padding:12px;z-index:6;display:grid;gap:6px;font-size:14px}#dev[hidden]{display:none}#dev button{background:#3d52ff;color:#fff;font-weight:700;min-height:36px;padding:4px 10px;text-align:left;border-radius:10px}#dev button:disabled{opacity:.4}#dev .on{background:#ffe600;color:#12124a}
 body.pad :focus{outline:6px solid #fff;outline-offset:4px;box-shadow:0 0 0 12px #ff5fb0}
 #padbar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);background:#0d1470;border-radius:99px;padding:8px 20px;font-weight:700;z-index:4;white-space:nowrap}#padbar[hidden]{display:none}#padbar b{display:inline-grid;place-content:center;width:28px;height:28px;border-radius:50%;background:#5fc53a;color:#12124a;margin:0 4px 0 10px}#padbar b.m{background:#fff}
+.rds{display:grid;gap:8px;margin-top:14px}.rds button{display:flex;align-items:center;gap:14px;background:#3d52ff;font-weight:700;text-align:left;padding:8px 16px}.rds i{flex:none;width:46px;height:26px;border-radius:99px;background:#0d1470;position:relative}.rds i::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#b9c4ff;transition:left .15s}.rds [aria-pressed=true] i{background:#ffe600}.rds [aria-pressed=true] i::after{left:23px;background:#12124a}.rds [aria-pressed=false]{background:transparent;box-shadow:inset 0 0 0 2px #3d52ff;color:#b9c4ff}
 #mute{position:fixed;left:12px;bottom:12px;background:#1722a8;color:#fff;font-weight:700;font-size:14px;padding:6px 16px;border-radius:99px;min-height:44px;z-index:4}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -2616,7 +2617,7 @@ const TRACKS={
 const SONG={};for(const g in TRACKS){const l=TRACKS[g];SONG[g]=l.map(([s,b],i)=>T('Name that song',[s+', '+b,...[1,2,4].map(o=>l[(i+o)%l.length].join(', '))],{song:s,by:b,g}))}
 const ROUNDS=[
 {n:'2026: the year in review',s:'Sport, showbiz and the properly odd stories',k:[]},
-{n:'Guess the song',s:self.QUIZ_CLIPS?'Sixties to now. Be quick, the clock starts with the music':'Sixties to now. Take turns to be the DJ',k:[],altn:'Quick-fire',alts:'Ten quick questions on anything'},
+{n:'Guess the song',s:self.QUIZ_CLIPS?'Sixties to now, but you only get a few seconds of each':'Sixties to now. Take turns to be the DJ',k:[],altn:'Quick-fire',alts:'Ten quick questions on anything'},
 {n:'Draw it',s:'One of you draws on your phone, everyone else races to type what it is',draw:1,k:BANK.draw,altn:'Odds and ends',alts:'Four more for luck'},
 {n:'A bit of everything',s:'No theme at all. History, science, films, football, flags',k:[]},
 {n:'Who’s that face?',s:'It starts as a few big squares and gets clearer. Shout too early at your peril',faces:1,k:[0,1,2,3,4,5,6,7,8,9].map(face=>T('Who is this?',['-'],{face}))},
@@ -2648,12 +2649,12 @@ let joined='',mode='',me='',H=null,D=null,mine=null,askAt=0,shown='',room,roomSt
 /* ---------- running a game (host or solo) ---------- */
 const pool=h=>(h.pick&&h.pick[2])||BANK.draw;
 const isDraw=d=>!!(d&&d.k!=null&&Q[d.k]&&Q[d.k].draw);
-const steps=h=>{const o=[];ROUNDS.forEach((r,ri)=>{let k=(h.pick&&h.pick[ri])||r.k;if(r.faces){k=k.slice(0,(h.fc||[]).length);if(!k.length)return}
+const steps=h=>{const o=[];ROUNDS.forEach((r,ri)=>{if(h.off&&h.off[ri])return;let k=(h.pick&&h.pick[ri])||r.k;if(r.faces){k=k.slice(0,(h.fc||[]).length);if(!k.length)return}
  if(r.faces){if(h.quick)k=k.slice(0,5)}else if(r.draw&&!h.solo)k=pool(h).filter((_,i)=>i%3===0).slice(0,h.quick?3:h.nd);else if(h.quick)k=k.slice(0,5);if(r.own)k=[...k.slice(0,Math.max(0,k.length-h.own.length)),...h.own.map(x=>({x}))];o.push({r:ri});k.forEach(q=>o.push(typeof q==='object'?{r:ri,x:q.x}:{r:ri,k:q}))});return o};
 const text=d=>d.x||Q[d.k].t,likely=d=>!!(d.x||(d.k!=null&&Q[d.k].t));
 const dur=d=>likely(d)?20:Q[d.k].draw?80:Q[d.k].face!=null?25:Q[d.k].tn!=null||Q[d.k].song?30:20;
-const blank=solo=>({g:Math.random().toString(36).slice(2,9),t:now(),ph:'lobby',i:-1,quick:false,own:[],pl:{},ans:{},tl:[],djs:{},ars:{},fc:[],pick:null,out:{},pg:'',dj:'',au:0,nd:6,wk:null,wd:null,dr:'',fd:[],solo:!!solo,dl:0,v:null});
-function newGame(solo){H=blank(solo);H.pick=choose(solo)}
+const blank=solo=>({g:Math.random().toString(36).slice(2,9),t:now(),ph:'lobby',i:-1,quick:false,own:[],pl:{},ans:{},tl:[],djs:{},ars:{},fc:[],pick:null,off:{},out:{},pg:'',dj:'',au:0,nd:6,wk:null,wd:null,dr:'',fd:[],solo:!!solo,dl:0,v:null});
+function newGame(solo){H=blank(solo);H.pick=choose(solo);if(!solo)H.off=store('localStorage','xq-off')||{}}
 // a saved game may come from an older copy of this page: fill in anything it lacks
 const revive=h=>{const o=Object.assign(blank(),h);if(o.dl==null)o.dl=Infinity;return o};
 function on(){const s=new Set(me&&(mode==='host'||mode==='solo')?[me]:[]);if(room&&mode==='host')for(const p of room.peers()){const x=p.presence&&p.presence.p;if(x&&x.g===H.g&&typeof x.n==='string'&&!p.sameTab&&!H.out[x.n.slice(0,14)])s.add(x.n.slice(0,14))}return s}
@@ -2695,10 +2696,10 @@ let dev=store('localStorage','xq-dev')===true;
 function prep(){hush();H.fc=pickFaces();H.nd=Math.max(3,Math.min(8,on().size))}
 function jump(r){stop();if(H.ph==='lobby'||H.ph==='plan')prep();const st=steps(H),i=r==='end'?st.length:st.findIndex(s=>s.r===r&&s.k==null&&!s.x);if(i<0)return;H.i=i-1;H.ph='plan';next()}
 function skip(){stop();if(H.ph==='lobby'||H.ph==='end')return;next()}
-function devBar(){const b=$('dev');b.hidden=!(dev&&mode==='host'&&D);document.body.classList.toggle('deving',!b.hidden);if(b.hidden)return;const h='<strong>Dev mode: skip to</strong>'+ROUNDS.map((r,i)=>`<button data-jump="${i}" ${r.faces&&(H.ph==='lobby'||H.ph==='plan'?folk()<4:!H.fc.length)?'disabled':''} class="${D.ph!=='lobby'&&D.ph!=='plan'&&D.ph!=='end'&&D.r===i?'on':''}">${r.n}</button>`).join('')+'<button data-jump="end">Podium</button><button data-act="skip">Next step</button>';if(devBar.h!==h)b.innerHTML=devBar.h=h}
+function devBar(){const b=$('dev');b.hidden=!(dev&&mode==='host'&&D);document.body.classList.toggle('deving',!b.hidden);if(b.hidden)return;const h='<strong>Dev mode: skip to</strong>'+ROUNDS.map((r,i)=>`<button data-jump="${i}" ${H.off[i]||r.faces&&(H.ph==='lobby'||H.ph==='plan'?folk()<4:!H.fc.length)?'disabled':''} class="${D.ph!=='lobby'&&D.ph!=='plan'&&D.ph!=='end'&&D.r===i?'on':''}">${r.n}</button>`).join('')+'<button data-jump="end">Podium</button><button data-act="skip">Next step</button>';if(devBar.h!==h)b.innerHTML=devBar.h=h}
 function roll(){H.ph='ask';markSeen(H.wk||[steps(H)[H.i].k]);H.dl=now()+dur(steps(H)[H.i])*1000;publish()}
 function close(){
- const c=steps(H)[H.i],len=dur(c)*1000;stop();
+ const c=steps(H)[H.i],len=dur(c)*1000;stop();if(aud&&aud.bits){aud.end=null;aud.play().catch(()=>{})}
  if(likely(c)){if(!H.solo){const v={};for(const a of Object.values(H.ans))if(Object.hasOwn(H.pl,a.v))v[a.v]=(v[a.v]||0)+1;const m=Math.max(0,...Object.values(v)),w=Object.keys(v).filter(n=>v[n]===m);H.v=v;
    if(m){for(const [n,a] of Object.entries(H.ans))if(w.includes(a.v)){H.pl[n].d=500;H.pl[n].s+=500}H.tl.push([w.join(' and '),c.x||c.k])}}}
  else for(const [n,a] of Object.entries(H.ans))if(a.v===0){const p=Math.round(1000-500*Math.min(1,a.ms/len));H.pl[n].d=p;H.pl[n].s+=p}
@@ -2735,7 +2736,10 @@ const jumble=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.
 function pickFaces(){if(mode!=='host'||folk()<4)return [];const seen=new Set(),l=jumble(faces.f).filter(f=>{const k=person(f).toLowerCase();return !seen.has(k)&&seen.add(k)}),all=l.map(person),us=new Set([...NAMES,...Object.keys(H.pl)].map(x=>x.toLowerCase())),ours=l.filter(f=>us.has(person(f).toLowerCase())),rest=l.filter(f=>!ours.includes(f)),n=H.quick?5:10,o=ours.slice(0,H.quick?Math.max(3,n-rest.length):n),pick=[...o,...rest.slice(0,n-o.length)];
  return jumble(pick).map(i=>{const n=person(i);return {i,o:jumble([[0,n],...jumble(all.filter(x=>x!==n)).slice(0,3).map((x,j)=>[j+1,x])])}})}
 const freshLine=()=>{const s=seen(),all=[...'sp sb o ry ja lo ca sh ni ge'.split(' ').flatMap(k=>BANK[k]),...BANK.likely,...Object.values(SONG).flat()],n=all.filter(k=>!s[qid(k)]).length;return `<p style="margin-top:14px"><strong>Questions:</strong> ${n} of ${all.length} not played yet on this computer.</p>`};
-const faceLine=()=>!self.QUIZ_FACES?'':`<p style="margin-top:14px" role="status"><strong>Faces:</strong> ${!faces?'checking…':folk()>=4?`${folk()} people ready.`:`${folk()?`only ${folk()} so far, and the round needs 4.`:'none yet, so that round is skipped.'} Put photos in the Faces folder, each named after the person.`}${faces&&faces.skip?` ${faces.skip} skipped: use JPG or PNG.`:''}</p><p style="margin-top:8px"><button class="btn quiet" style="background:#3d52ff" data-act="faces">Check the folder again</button></p>`;
+const MINS=[4.5,7,10,4.5,6,5,4.5],inGame=i=>!(H&&H.off&&H.off[i])&&!(ROUNDS[i].faces&&(mode==='solo'||folk()<4)),playable=()=>ROUNDS.map((_,i)=>i).filter(inGame);
+const mins=q=>'about '+Math.max(5,Math.round(playable().reduce((s,i)=>s+MINS[i],0)*(q?.5:1)/5)*5)+' minutes';
+const roundBox=()=>`<div class="box" style="margin-top:16px"><h2>Rounds</h2><div class="rds">${ROUNDS.map((r,i)=>{const on=!H.off[i];return `<button id="rd${i}" data-rd="${i}" aria-pressed="${on}"><i aria-hidden="true"></i><span>${r.n}${on&&r.faces&&faces&&folk()<4?' <small>(needs photos)</small>':''}</span></button>`}).join('')}</div>${playable().length?'':'<p style="margin-top:12px;font-weight:700">Turn on at least one round to play.</p>'}</div>`;
+const faceLine=()=>!self.QUIZ_FACES||H.off[4]?'':`<p style="margin-top:14px" role="status"><strong>Faces:</strong> ${!faces?'checking…':folk()>=4?`${folk()} people ready.`:`${folk()?`only ${folk()} so far, and the round needs 4.`:'none yet, so that round is skipped.'} Put photos in the Faces folder, each named after the person.`}${faces&&faces.skip?` ${faces.skip} skipped: use JPG or PNG.`:''}</p><p style="margin-top:8px"><button class="btn quiet" style="background:#3d52ff" data-act="faces">Check the folder again</button></p>`;
 function paintFace(){const c=$('px');if(!c||!H||!H.fc||!D||D.k==null||Q[D.k].face==null)return;const f=H.fc[Q[D.k].face];if(!f)return;
  if(fkey!==f.i){fkey=f.i;fimg=null;const m=new Image();m.onload=()=>{if(fkey!==f.i)return;const nw=m.naturalWidth,nh=m.naturalHeight,w=Math.min(nw,nh*.75),hh=w/.75,b=document.createElement('canvas');b.width=750;b.height=1000;const g=b.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(m,(nw-w)/2,(nh-hh)*.2,w,hh,0,0,750,1000);fimg=b;c.k='';paintFace()};m.src='/face?n='+encodeURIComponent(f.i)}
  if(!fimg)return;const len=dur(D)*1000,p=D.ph==='show'?1:Math.min(1,Math.max(0,1-(H.dl-now())/len)/.85);
@@ -2780,15 +2784,23 @@ async function find(song,by){
   if(hit)return hit}
  throw Error('not found')}
 function hush(){if(aud){aud.pause();aud.removeAttribute('src');aud=null}}
-async function playSong(song,by){const x=await find(song,by);hush();const a=aud=new Audio(x.preview);
- await Promise.race([a.play(),new Promise((_,no)=>setTimeout(()=>no(Error('slow')),8000))]);return x}
+// In the round you hear SNIP seconds from a random spot, then a different bit at half time. The full clip carries on once the answer is up.
+const SNIP=5;
+function bit(a,i){a.cur=i;a.currentTime=a.bits[i];a.end=a.bits[i]+SNIP;a.volume=0;return a.play()}
+setInterval(()=>{const a=aud;if(!a||!a.bits)return;if(a.end==null){a.volume=Math.min(1,a.volume+.1);return}
+ const p=a.currentTime;if(p>=a.end){if(!a.paused)a.pause()}else a.volume=Math.max(0,Math.min(1,(p-a.bits[a.cur])/.2,(a.end-p)/.25));
+ if(H&&H.ph==='ask'&&!a.cur&&a.paused&&p>=a.end&&H.dl-now()<15000)bit(a,1).catch(()=>{})},40);
+async function playSong(song,by,snip){const x=await find(song,by);hush();const a=aud=new Audio(x.preview);
+ if(snip){a.preload='auto';await new Promise((ok,no)=>{if(a.readyState)return ok();a.onloadedmetadata=ok;a.onerror=()=>no(Error('no sound'));setTimeout(()=>no(Error('slow')),8000)});if(aud!==a)throw Error('stopped');
+  const len=isFinite(a.duration)?a.duration:30,half=len/2,r=()=>Math.random()*Math.max(0,half-SNIP-.5),b=[r(),half+r()];a.bits=Math.random()<.5?b:b.reverse()}
+ await Promise.race([snip?bit(a,0):a.play(),new Promise((_,no)=>setTimeout(()=>no(Error('slow')),8000))]);return x}
 function cue(){const g=H.g,i=H.i,s=Q[steps(H)[i].k],same=()=>H&&H.g===g&&H.i===i&&H.ph==='cue'&&H.au;
- playSong(s.song,s.by).then(()=>{if(same())roll();else hush()}).catch(()=>{if(same()){hush();H.au=0;pickDJ();publish()}})}
+ playSong(s.song,s.by,true).then(()=>{if(same())roll();else hush()}).catch(()=>{if(same()){hush();H.au=0;pickDJ();publish()}})}
 async function checkSongs(){const g=H.g,p=H.pick[1],no=new Set();songs={n:0,ok:0,all:p.length};let off=0;
  for(let i=0;i<p.length;i++){for(let t=0;t<4;t++){const q=Q[p[i]];try{await find(q.song,q.by);songs.ok++;off=0;break}catch(e){if(e.message!=='not found'){off++;break}
    no.add(p[i]);const o=SONG[q.g].filter(k=>!no.has(k)&&!p.includes(k));if(!o.length||!H||H.g!==g||H.ph!=='lobby')break;p[i]=o[Math.floor(Math.random()*o.length)]}}
   if(!H||H.g!==g)return;songs.n++;if(off>2)songs.n=songs.all;if(mode==='host'&&D&&D.ph==='lobby')render();if(off>2)return}}
-const songLine=()=>!self.QUIZ_CLIPS||!songs?'':`<p style="margin-top:14px" role="status"><strong>Songs:</strong> ${songs.n<songs.all?`checking ${songs.n} of ${songs.all}…`:songs.ok===songs.all?`all ${songs.all} are ready.`:songs.ok?`${songs.ok} of ${songs.all} are ready. A player will play the others from their phone.`:'can’t reach Deezer. Players will take turns to play them from their phones.'}</p><p style="margin-top:8px"><button class="btn quiet" style="background:#3d52ff" data-act="test">${test||'Test the sound'}</button></p>`;
+const songLine=()=>!self.QUIZ_CLIPS||!songs||H.off[1]?'':`<p style="margin-top:14px" role="status"><strong>Songs:</strong> ${songs.n<songs.all?`checking ${songs.n} of ${songs.all}…`:songs.ok===songs.all?`all ${songs.all} are ready.`:songs.ok?`${songs.ok} of ${songs.all} are ready. A player will play the others from their phone.`:'can’t reach Deezer. Players will take turns to play them from their phones.'}</p><p style="margin-top:8px"><button class="btn quiet" style="background:#3d52ff" data-act="test">${test||'Test the sound'}</button></p>`;
 
 /* ---------- confetti and effects (main screen only for sound) ---------- */
 let quiet=store('localStorage','xq-quiet')===true,bits=[],flying=false,lastTick=0;
@@ -2833,17 +2845,17 @@ function view(){
  if(mode==='join'&&!D)return `<div class="box" style="margin-top:24px;text-align:center"><h2 tabindex="-1">${me?`You’re ready, ${esc(me)}`:'Who are you?'}</h2>${me?'<p style="margin:10px 0">Waiting for someone to host a game on the main screen.</p>':namePick('That’s me')}${live()}<p style="margin-top:18px">${back}</p></div>`;
  if(!me&&!host)return `<div class="box" style="margin-top:24px;text-align:center"><h2 tabindex="-1">Who are you?</h2>${solo?'<p style="margin-top:10px">Everyone opens this page on their own phone. Tap start together at each round, and your phones keep time with each other. Compare scores at the end.</p>':''}${namePick('That’s me')}${note?`<p id="msg">${note}</p>`:''}<p style="margin-top:18px">${back}</p></div>`;
  if(D.ph==='lobby'){const ns=D.pl.filter(p=>p[3]).map(p=>p[0]);
-  if(solo)return `<div class="box" style="margin-top:24px;text-align:center"><h2 tabindex="-1">Ready, ${esc(me)}?</h2><p style="margin:12px 0">Wait until everyone is on this screen. Make sure you all pick the same length.</p><p><label for="len">Length</label> <select id="len"><option value="0">Full game, about 40 minutes</option><option value="1" ${H.quick?'selected':''}>Quick game, about 20 minutes</option></select></p><p class="row mid" style="margin-top:18px"><button class="btn" data-act="next">Everyone’s here</button>${back}</p></div>`;
+  if(solo)return `<div class="box" style="margin-top:24px;text-align:center"><h2 tabindex="-1">Ready, ${esc(me)}?</h2><p style="margin:12px 0">Wait until everyone is on this screen. Make sure you all pick the same length.</p><p><label for="len">Length</label> <select id="len"><option value="0">Full game, ${mins(0)}</option><option value="1" ${H.quick?'selected':''}>Quick game, ${mins(1)}</option></select></p><p class="row mid" style="margin-top:18px"><button class="btn" data-act="next">Everyone’s here</button>${back}</p></div>`;
   return baubles(ns,host&&!ns.length?6:1,host)+(host?`<div style="text-align:center;margin-top:16px"><h1 tabindex="-1">${ns.length?ns.length+(ns.length===1?' player':' players')+' in':'Come and join in'}</h1></div>${live()}
-   <div class="two"><div class="box"><h2>Join on your phone</h2><div class="qr" style="margin:14px 0">${QR}</div><p style="overflow-wrap:anywhere">Get on the same Wi-Fi as this computer, then scan the code or type in <strong>${LINK}</strong>${self.QUIZ_ALT}</p></div>
-   <div class="box"><h2>Set up</h2><p style="margin-top:12px"><label for="len">Length</label><br><select id="len" style="max-width:100%"><option value="0">Full game, about 40 minutes</option><option value="1" ${H.quick?'selected':''}>Quick game, about 20 minutes</option></select></p>
+   <div class="two"><div><div class="box"><h2>Join on your phone</h2><div class="qr" style="margin:14px 0">${QR}</div><p style="overflow-wrap:anywhere">Get on the same Wi-Fi as this computer, then scan the code or type in <strong>${LINK}</strong>${self.QUIZ_ALT}</p></div>${roundBox()}</div>
+   <div class="box"><h2>Set up</h2><p style="margin-top:12px"><label for="len">Length</label><br><select id="len" style="max-width:100%"><option value="0">Full game, ${mins(0)}</option><option value="1" ${H.quick?'selected':''}>Quick game, ${mins(1)}</option></select></p>
    <form data-form="own" style="margin-top:14px"><label for="own">Add your own “most likely to”</label><div class="row" style="margin-top:4px"><input type="text" id="own" maxlength="80" autocomplete="off" placeholder="burn the pigs in blankets" style="flex:1 1 180px"><button class="btn quiet" style="background:#3d52ff">Add</button></div></form>${H.own.length?`<ul class="mine">${H.own.map(o=>`<li>${esc(o)}</li>`).join('')}</ul>`:''}
    ${freshLine()}${songLine()}${faceLine()}<p style="margin-top:14px"><button class="btn quiet" style="background:#3d52ff" data-act="dev">${dev?'Turn off dev mode':'Dev mode'}</button></p>
    <p style="margin-top:14px">${me?`Playing on this screen as ${esc(me)}. <button class="btn quiet" style="background:#3d52ff" data-act="unplay">Stop</button>`:'Only have phones? Pick your name to play on this screen too:'}</p>${me?'':`<div class="row names">${NAMES.filter(n=>!ns.includes(n)).map(n=>`<button data-name="${n}">${n}</button>`).join('')}</div>`}</div></div>
-   <p class="row mid" style="margin-top:22px"><button class="btn" data-act="next" ${ns.length?'':'disabled'}>Start the quiz</button>${back}</p>`
+   <p class="row mid" style="margin-top:22px"><button class="btn" data-act="next" ${ns.length&&playable().length?'':'disabled'}>Start the quiz</button>${back}</p>`
   :`<div style="text-align:center;margin-top:18px"><h1 tabindex="-1">You’re in, ${esc(me)}</h1><p class="lead">Look out for your character on the main screen. The quiz starts when the host is ready.</p>${back}</div>`)}
  if(D.ph==='plan')return `<div style="text-align:center;padding-top:22px"><h1 tabindex="-1">Tonight’s rounds</h1><p class="lead" style="margin-bottom:8px">Answer fast: a correct answer is worth up to 1,000 points.</p></div><ol class="plan">${D.rs.map((i,j)=>[ROUNDS[i],i,j]).map(([r,i,j])=>`<li><b>${j+1}</b><span><strong>${rn(i)}</strong><br>${rs(i)}</span><em>${D.c[i]} ${r.draw&&!solo?'drawings':'questions'}</em></li>`).join('')}</ol><div style="text-align:center">${host||solo?'<button class="btn" data-act="next">On to round 1</button>':'<p>The host will start round 1 in a moment.</p>'}</div>`;
- if(D.ph==='round'){const r=ROUNDS[D.r];return `<div style="text-align:center;padding-top:26px">${track()}<div class="star">${pos()}</div><p style="font-weight:900;font-size:22px">Round ${pos()} of ${many()}</p><h1 tabindex="-1">${rn(D.r)}</h1><p class="lead">${rs(D.r)}.</p>${host?'<button class="btn" data-act="next">Start this round</button>':solo?'<p style="margin-bottom:12px">Count down from three, then all tap together.</p><button class="btn" data-act="next">Start this round</button>':'<p>Get ready…</p>'}${D.r?board():''}</div>`}
+ if(D.ph==='round'){const r=ROUNDS[D.r];return `<div style="text-align:center;padding-top:26px">${track()}<div class="star">${pos()}</div><p style="font-weight:900;font-size:22px">Round ${pos()} of ${many()}</p><h1 tabindex="-1">${rn(D.r)}</h1><p class="lead">${rs(D.r)}.</p>${host?'<button class="btn" data-act="next">Start this round</button>':solo?'<p style="margin-bottom:12px">Count down from three, then all tap together.</p><button class="btn" data-act="next">Start this round</button>':'<p>Get ready…</p>'}${pos()>1?board():''}</div>`}
  if(D.ph==='end'){const [a,b,c]=D.pl,w=D.pl.filter(p=>a&&p[1]===a[1]);
   if(solo)return `<div style="text-align:center;padding-top:26px"><p>${esc(me)}, you scored</p><h1 tabindex="-1" style="font-size:clamp(70px,20vw,140px)">${a[1]}</h1><p class="lead">Hold up your phones. Highest score wins.</p>${back}</div>`;
   const step=(p,h)=>p?`<div class="${p[1]===a[1]?'w':''}" style="min-height:${p[1]===a[1]?210:h}px">${face(p[0],p[1]===a[1])}<strong>${esc(p[0])}</strong>${p[1]}</div>`:'';
@@ -2860,7 +2872,7 @@ function view(){
   const res=me?`<p class="res ${p[2]?'ok':mineTurn?'':'bad'}">${p[2]?'+'+p[2]+(mineTurn?' for your drawing':''):mineTurn?'Nobody got it. Tough crowd':'Not this time'}</p>`:'';
   return top+(host?`<div class="easel"><canvas id="cv" class="cv" aria-label="The drawing"></canvas><div><p>${artist} drew</p><h2 tabindex="-1">${q.draw}</h2>${res}<p style="margin-top:14px"><button class="btn" data-act="next">Next</button></p>${board(12,1)}</div></div>`:`<div class="ask"><p>${mineTurn?'You':artist} drew</p><h2 tabindex="-1">${q.draw}</h2></div><div style="text-align:center">${res}<p style="margin-top:8px">Your score: ${p[1]}</p></div>`)}
  if(D.ph==='cue'){const s=Q[D.k],u=encodeURIComponent(s.song+' '+s.by),top=`${track()}<div class="row top"><strong>Round ${pos()} of ${many()}: ${rn(D.r)}</strong><span>Question ${D.q} of ${D.Q}</span></div>`;
-  const dj=!D.au&&me&&me===D.dj?`<div class="ask"><p>You’re the DJ. Keep it secret and play</p><h2 tabindex="-1" style="margin:8px 0 4px">${s.song}</h2><p>${s.by}</p><p class="row mid" style="margin-top:18px"><a class="btn" target="_blank" rel="noopener" href="https://open.spotify.com/search/${u}">Find it on Spotify</a><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${u}">Find it on YouTube</a></p></div><p class="lead">Turn it up and hide your screen. Once it’s playing, someone starts the clock on the main screen. You get 500 if anyone guesses it.</p>`:'';
+  const dj=!D.au&&me&&me===D.dj?`<div class="ask"><p>You’re the DJ. Keep it secret and play</p><h2 tabindex="-1" style="margin:8px 0 4px">${s.song}</h2><p>${s.by}</p><p class="row mid" style="margin-top:18px"><a class="btn" target="_blank" rel="noopener" href="https://open.spotify.com/search/${u}">Find it on Spotify</a><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${u}">Find it on YouTube</a></p></div><p class="lead">Turn it up, hide your screen and start it somewhere sneaky, away from the title. Once it’s playing, someone starts the clock on the main screen. You get 500 if anyone guesses it.</p>`:'';
   if(D.au)return top+`<div class="ask"><h2 tabindex="-1">Next song coming up…</h2><p style="margin-top:10px">${host?'Turn the sound up.':'Listen to the main screen. The answers appear when the music starts.'}</p></div>`+(host?'<p class="row mid"><button class="btn quiet" data-act="cue">Not playing? Try again</button></p>':'');
   return top+(dj||`<div class="ask"><h2 tabindex="-1">${D.dj?esc(D.dj)+' is the DJ':'We need a DJ'}</h2><p style="margin-top:10px">${host?D.dj?'The song is on their phone. Start the clock when you can hear it.':'Nobody is connected at the moment.':'Listen out. The answers appear when the clock starts.'}</p></div>`)+(host?`<p class="row mid"><button class="btn" data-act="roll">It’s playing, start the clock</button><button class="btn quiet" data-act="swap">Pick another DJ</button></p>`:'')}
  // ask and show
@@ -2881,7 +2893,7 @@ function view(){
  if(fc&&host)return `${track()}<div class="row top"><strong>Round ${pos()} of ${many()}: ${rn(D.r)}</strong><span>Question ${D.q} of ${D.Q}</span></div>${ask?'<div class="time"><i id="bar"></i></div>':''}<div class="easel"><canvas id="px" class="px" role="img" aria-label="Photo of the mystery face"></canvas><div class="side"><h2 tabindex="-1">${q.q}</h2>${opts}<div class="after" role="status">${after}</div></div></div>`;
  return `${track()}<div class="row top"><strong>Round ${pos()} of ${many()}: ${rn(D.r)}</strong><span>Question ${D.q} of ${D.Q}</span></div>${ask?'<div class="time"><i id="bar"></i></div>':''}
  <div class="ask"><h2 tabindex="-1">${lk?`Who’s most likely to ${esc(text(D))}?`:q.q}</h2>${q&&q.flag?`<div class="flag" role="img" aria-label="Flag with ${q.l} horizontal stripes">${q.flag.map(c=>`<span style="background:${c}"></span>`).join('')}</div>`:''}
- ${q&&q.tn!=null&&ask?host||solo?`<p style="margin-top:16px"><button class="btn" data-act="tune">${solo?'Play the tune (one phone only)':'Play it again'}</button></p>`:'<p style="margin-top:10px">Listen to the main screen</p>':''}${q&&q.song&&D.au?ask?host?'<p style="margin-top:14px"><button class="btn" data-act="replay">Play it from the start</button></p>':'<p style="margin-top:10px">Listen to the main screen</p>':host?`<p style="margin-top:10px"><small>Song clip from <a style="color:inherit" target="_blank" rel="noopener" href="https://www.deezer.com/search/${encodeURIComponent(q.song+' '+q.by)}">Deezer</a></small></p>`:'':''}</div>${opts}<div class="after" style="text-align:center" role="status">${after}</div>`}
+ ${q&&q.tn!=null&&ask?host||solo?`<p style="margin-top:16px"><button class="btn" data-act="tune">${solo?'Play the tune (one phone only)':'Play it again'}</button></p>`:'<p style="margin-top:10px">Listen to the main screen</p>':''}${q&&q.song&&D.au?ask?host?'<p style="margin-top:14px"><button class="btn" data-act="replay">Play that bit again</button></p><p style="margin-top:10px">You’ll hear a different bit at half time.</p>':'<p style="margin-top:10px">Listen to the main screen</p>':host?`<p style="margin-top:10px"><small>Song clip from <a style="color:inherit" target="_blank" rel="noopener" href="https://www.deezer.com/search/${encodeURIComponent(q.song+' '+q.by)}">Deezer</a></small></p>`:'':''}</div>${opts}<div class="after" style="text-align:center" role="status">${after}</div>`}
 function render(){
  const h=view();devBar();if(h===shown)return;
  const f=document.activeElement,id=f&&f.id,val=f&&f.tagName==='INPUT'?f.value:null,where=mode+(D?D.ph+D.n+D.r:'');
@@ -2954,8 +2966,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='next'){arm();if(H.ph==='lobby'&&mode==='host'){const l=on();for(const n of Object.keys(H.pl))if(!l.has(n))delete H.pl[n]}next()}
  if(act==='close'&&H.ph==='ask')close();
  if(act==='cue'&&H.ph==='cue')cue();
- if(act==='replay'){if(aud){aud.currentTime=0;aud.play().catch(()=>{})}else{const s=Q[D.k];playSong(s.song,s.by).catch(()=>{})}}
+ if(act==='replay'){if(aud&&aud.bits)bit(aud,aud.cur).catch(()=>{});else{const s=Q[D.k];playSong(s.song,s.by,true).catch(()=>{})}}
  if(b.dataset.jump!=null){arm();return jump(b.dataset.jump==='end'?'end':+b.dataset.jump)}
+ if(b.dataset.rd!=null&&H.ph==='lobby'){const i=b.dataset.rd;if(H.off[i])delete H.off[i];else H.off[i]=1;store('localStorage','xq-off',H.off);return publish()}
  if(act==='skip'){arm();skip()}
  if(act==='dev'){dev=!dev;store('localStorage','xq-dev',dev);render()}
  if(act==='faces'){faces=null;render();loadFaces()}
@@ -2978,7 +2991,7 @@ const restore=d=>{let s=d&&d.S||store('sessionStorage','xq6');
  if(!mode&&!self.QUIZ_HOST)mode='join';
  render()};
 // never let a bad saved game stop the page from opening
-const start=d=>{try{restore(d)}catch(e){store('sessionStorage','xq6',null);store('localStorage','xq6-host',null);mode=self.QUIZ_HOST?'':'join';me='';joined='';H=D=mine=null;shown='';render()}};
+const start=d=>{try{restore(d);if(mode==='host'&&H&&H.ph==='lobby'){loadFaces();if(self.QUIZ_CLIPS)checkSongs()}}catch(e){store('sessionStorage','xq6',null);store('localStorage','xq6-host',null);mode=self.QUIZ_HOST?'':'join';me='';joined='';H=D=mine=null;shown='';render()}};
 const c=window.claude,hot=c&&c.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({S:dump()}));
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);

@@ -12,12 +12,14 @@ A live party quiz for a group in one room. One Windows computer runs it and show
 ## Rounds
 
 1. 2026: the year in review
-2. Guess the song (30-second clips streamed from Deezer, so it needs the internet)
+2. Guess the song (five random seconds of a clip streamed from Deezer, then a different bit at half time, so it needs the internet)
 3. Draw it
 4. A bit of everything
 5. Who's that face? (skipped unless there are photos of at least 4 people)
 6. Most likely to
 7. The last lap
+
+Any round can be switched on or off in the lobby.
 
 Each game takes a fresh mix from a pool of over 300 questions, songs and drawings, starting with the ones that computer has shown least recently.
 
@@ -31,7 +33,7 @@ Connect one to the computer running the quiz and press any button. Keep the quiz
 | A | Select |
 | Menu | Next step |
 | Y | Show the answer now |
-| X | Replay the song |
+| X | Replay that bit of the song |
 | View | Sound effects on or off |
 | B | Clear the selection |
 
